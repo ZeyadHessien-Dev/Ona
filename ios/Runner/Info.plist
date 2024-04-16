@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>MORC</string>
+	<string>New Cairo</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>MORC</string>
+	<string>new_cairo</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -33,9 +33,9 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This app need to access microphone to allow send voice messages.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>MORC requires permission to access your gallery to have an image displayed for your account on the app</string>
+	<string>This app requires permission to access your gallery to have an image displayed for your account on the app</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>MORC requires permission to access your gallery to have an image displayed for your account on the app</string>
+	<string>This app requires permission to access your gallery to have an image displayed for your account on the app</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
