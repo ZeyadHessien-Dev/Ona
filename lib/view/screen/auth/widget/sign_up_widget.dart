@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:newcairo/data/model/body/register_model.dart';
 import 'package:newcairo/localization/language_constrants.dart';
 import 'package:newcairo/provider/auth_provider.dart';
@@ -219,7 +221,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
       } else if (EmailChecker.isNotValid(email)) {
         showCustomSnackBar(
             getTranslated('enter_valid_email_address', context), context);
-      } else if (mobile.isEmpty) {
+      } else if (mobile.isEmpty && Platform.isAndroid) {
         showCustomSnackBar(
             getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
       } else if (address.isEmpty) {
