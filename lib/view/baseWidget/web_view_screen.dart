@@ -7,15 +7,21 @@ import 'package:flutter_webview_pro/webview_flutter.dart';
 import '../screen/auth/auth_screen.dart';
 
 class WebViewScreen extends StatefulWidget {
+  const WebViewScreen({
+    Key? key,
+    required this.url,
+    this.showAppBar = false,
+  }) : super(key: key);
+
   final String url;
-  const WebViewScreen({Key? key, required this.url}) : super(key: key);
+  final bool showAppBar;
+
   @override
   _WebViewScreenState createState() => _WebViewScreenState();
 }
 
 class _WebViewScreenState extends State<WebViewScreen> {
-  final Completer<WebViewController> _controller =
-      Completer<WebViewController>();
+  final Completer<WebViewController> _controller = Completer<WebViewController>();
   late WebViewController controllerGlobal;
 
   @override
@@ -29,7 +35,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
     if (await controllerGlobal.canGoBack()) {
       controllerGlobal.goBack();
       return Future.value(false);
-    } else {
+    } else if (!widget.showAppBar) {
       showDialog(
           context: context,
           builder: (context) => AlertDialog(
@@ -49,6 +55,8 @@ class _WebViewScreenState extends State<WebViewScreen> {
                   ),
                 ],
               ));
+      return Future.value(true);
+    } else {
       return Future.value(true);
     }
   }
@@ -71,6 +79,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
     return WillPopScope(
       onWillPop: () => goBack(context),
       child: Scaffold(
+        appBar: widget.showAppBar ? AppBar() : null,
         backgroundColor: Theme.of(context).primaryColor,
         body: SafeArea(
           child: Column(
@@ -84,18 +93,14 @@ class _WebViewScreenState extends State<WebViewScreen> {
                       gestureNavigationEnabled: true,
                       onWebViewCreated: (WebViewController webViewController) {
                         _controller.complete(webViewController);
-                        _controller.future
-                            .then((value) => controllerGlobal = value);
+                        _controller.future.then((value) => controllerGlobal = value);
                       },
                       javascriptChannels: <JavascriptChannel>[
                         _toasterJavascriptChannel(context),
                       ].toSet(),
                       navigationDelegate: (navigation) {
                         if (navigation.url.contains('clients_logout')) {
-                          Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(builder: (_) => AuthScreen()),
-                              (route) => false);
+                          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => AuthScreen()), (route) => false);
                         }
                         return NavigationDecision.navigate;
                       },

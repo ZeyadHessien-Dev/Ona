@@ -26,12 +26,8 @@ class SettingsScreen extends StatelessWidget {
           children: [
             SwitchListTile(
               value: Provider.of<ThemeProvider>(context).darkTheme,
-              onChanged: (bool isActive) =>
-                  Provider.of<ThemeProvider>(context, listen: false)
-                      .toggleTheme(),
-              title: Text(getTranslated('dark_theme', context),
-                  style: cairoRegular.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_LARGE)),
+              onChanged: (bool isActive) => Provider.of<ThemeProvider>(context, listen: false).toggleTheme(),
+              title: Text(getTranslated('dark_theme', context), style: cairoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),
             ),
             TitleButton(
               image: Images.language,
@@ -45,15 +41,17 @@ class SettingsScreen extends StatelessWidget {
             ),
             TitleButton(
               image: Images.about,
-              title: getTranslated('Privacy Policy', context),
+              title: getTranslated('privacy_policy', context),
               onTap: () {
                 Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => WebViewScreen(
-                          url:
-                              'https://www.elbascet.com/newcairo/Website/policy'),
-                    ));
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => WebViewScreen(
+                      url: 'https://www.elbascet.com/newcairo/Website/policy',
+                      showAppBar: true,
+                    ),
+                  ),
+                );
               },
             ),
             Spacer(),
@@ -66,14 +64,9 @@ class SettingsScreen extends StatelessWidget {
               ),
               child: Center(
                 child: ListTile(
-                  leading: Icon(Icons.exit_to_app,
-                      color: ColorResources.getPrimary(context), size: 25),
-                  title: Text(getTranslated('sign_out', context),
-                      style: cairoRegular.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_LARGE)),
-                  onTap: () => showAnimatedDialog(
-                      context, SignOutConfirmationDialog(),
-                      isFlip: true),
+                  leading: Icon(Icons.exit_to_app, color: ColorResources.getPrimary(context), size: 25),
+                  title: Text(getTranslated('sign_out', context), style: cairoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),
+                  onTap: () => showAnimatedDialog(context, SignOutConfirmationDialog(), isFlip: true),
                 ),
               ),
             ),
@@ -97,13 +90,8 @@ class TitleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Image.asset(image,
-          width: 25,
-          height: 25,
-          fit: BoxFit.fill,
-          color: ColorResources.getPrimary(context)),
-      title: Text(title,
-          style: cairoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),
+      leading: Image.asset(image, width: 25, height: 25, fit: BoxFit.fill, color: ColorResources.getPrimary(context)),
+      title: Text(title, style: cairoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),
       onTap: onTap,
     );
   }
@@ -128,9 +116,7 @@ class AboutWidget extends StatelessWidget {
             SizedBox(height: 10),
             Text('Version : 1.0.0 ', style: cairoRegular),
             SizedBox(height: 10),
-            Text(
-                'contact us :- \n Email : appnewcairo@gmail.com \n phone : +201023654681 ',
-                style: cairoRegular),
+            Text('contact us :- \n Email : appnewcairo@gmail.com \n phone : +201023654681 ', style: cairoRegular),
           ],
         ),
       ),
