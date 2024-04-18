@@ -74,21 +74,21 @@ class ProductWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    width: 100,
-                    child: Text(
-                      Provider.of<LocalizationProvider>(context)
-                                  .locale!
-                                  .languageCode ==
-                              "en"
-                          ? product.titleEn ?? "No Title"
-                          : product.title ?? "لا يوجد عنوان",
-                      style: cairoMedium.copyWith(fontSize: 12),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  // SizedBox(
+                  //   width: 100,
+                  //   child: Text(
+                  //     Provider.of<LocalizationProvider>(context)
+                  //                 .locale!
+                  //                 .languageCode ==
+                  //             "en"
+                  //         ? product.titleEn ?? ""
+                  //         : product.title ?? "",
+                  //     style: cairoMedium.copyWith(fontSize: 12),
+                  //     maxLines: 2,
+                  //     overflow: TextOverflow.ellipsis,
+                  //   ),
+                  // ),
+                  // const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   Row(children: [
                     SizedBox(
                       width: 100,

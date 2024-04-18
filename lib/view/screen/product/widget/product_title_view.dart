@@ -26,8 +26,8 @@ class ProductTitleView extends StatelessWidget {
                                 .locale!
                                 .languageCode ==
                             "en"
-                        ? product.titleEn ?? 'No Title'
-                        : product.title ?? 'لا يوجد عنوان',
+                        ? product.titleEn ?? ''
+                        : product.title ?? '',
                     style: cairoSemiBold.copyWith(
                         fontSize: Dimensions.FONT_SIZE_LARGE),
                     maxLines: 2),
