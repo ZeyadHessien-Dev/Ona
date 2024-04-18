@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:newcairo/view/baseWidget/dialog/delete_account_confirmation_dialog.dart';
 import 'package:newcairo/view/baseWidget/web_view_screen.dart';
 import 'package:provider/provider.dart';
 import '../../../localization/language_constrants.dart';
@@ -54,6 +57,14 @@ class SettingsScreen extends StatelessWidget {
                 );
               },
             ),
+            // Account deletion request
+              ListTile(
+                leading: Icon(Icons.delete_outline, color: ColorResources.getPrimary(context), size: 25),
+                title: Text(getTranslated('account_deletion_request', context),
+                    style: cairoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),
+                onTap: () => showAnimatedDialog(
+                    context, DeleteAccountConfirmationDialog(), isFlip: true),
+              ),
             Spacer(),
             Container(
               width: 160,
