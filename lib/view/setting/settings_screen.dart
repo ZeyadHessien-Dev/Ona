@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:newcairo/view/baseWidget/dialog/delete_account_confirmation_dialog.dart';
@@ -18,10 +17,8 @@ import '../baseWidget/dialog/sign_out_confirmation_dialog.dart';
 class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () {
-        return Future.value(true);
-      },
+    return PopScope(
+      canPop: true,
       child: CustomExpandedAppBar(
         title: getTranslated('settings', context),
         child: Column(
