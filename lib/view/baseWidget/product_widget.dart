@@ -5,7 +5,6 @@ import 'package:newcairo/util/responsive.dart';
 import 'package:newcairo/util/textStyle.dart';
 import 'package:provider/provider.dart';
 import '../../data/model/response/Product/product.dart';
-import '../../provider/localization_provider.dart';
 import '../../provider/theme_provider.dart';
 import '../../util/color_resources.dart';
 import '../../util/dimensions.dart';
