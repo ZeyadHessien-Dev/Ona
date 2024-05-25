@@ -65,6 +65,10 @@ class _WebViewScreenState extends State<WebViewScreen> {
     }
   }
 
+  Future<void> _reloadScreen() async {
+    await controllerGlobal.reload();
+  }
+
   JavascriptChannel _toasterJavascriptChannel(BuildContext context) {
     return JavascriptChannel(
       name: 'Toaster',
@@ -80,61 +84,64 @@ class _WebViewScreenState extends State<WebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvoked: (didPop) async {
-        if (didPop) return;
+    return RefreshIndicator(
+      onRefresh: _reloadScreen,
+      child: PopScope(
+        canPop: false,
+        onPopInvoked: (didPop) async {
+          if (didPop) return;
 
-        await goBack(context);
-      },
-      child: Scaffold(
-        appBar: widget.showAppBar ? AppBar() : null,
-        backgroundColor: Theme.of(context).primaryColor,
-        body: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: Stack(
-                  children: [
-                    WebView(
-                      javascriptMode: JavascriptMode.unrestricted,
-                      initialUrl: widget.url,
-                      gestureNavigationEnabled: true,
-                      onWebViewCreated: (WebViewController webViewController) {
-                        _controller.complete(webViewController);
-                        _controller.future.then((value) => controllerGlobal = value);
-                      },
-                      onPageFinished: (url) {
-                        debugPrint('- webView url: $url');
-                      },
-                      javascriptChannels: <JavascriptChannel>[
-                        _toasterJavascriptChannel(context),
-                      ].toSet(),
-                      navigationDelegate: (navigation) {
-                        if (navigation.url.contains('clients_login') || navigation.url.contains('clients_logout')) {
-                          pushAndFinish(context, AuthScreen());
-                          return NavigationDecision.prevent;
-                        } else if (UrlChecker.isWhatsApp(navigation.url)) {
-                          launchUrlString(UrlHandler.whatsApp(navigation.url));
-                          return NavigationDecision.prevent;
-                        } else if (UrlChecker.isTelephone(navigation.url)) {
-                          launchUrlString(UrlHandler.telephone(navigation.url));
-                          return NavigationDecision.prevent;
-                        } else if (UrlChecker.isOtherDirectAppLink(navigation.url)) {
-                          launchUrlString(
-                            navigation.url,
-                            mode: LaunchMode.externalNonBrowserApplication,
-                          );
-                          return NavigationDecision.prevent;
-                        }
+          await goBack(context);
+        },
+        child: Scaffold(
+          appBar: widget.showAppBar ? AppBar() : null,
+          backgroundColor: Theme.of(context).primaryColor,
+          body: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: Stack(
+                    children: [
+                      WebView(
+                        javascriptMode: JavascriptMode.unrestricted,
+                        initialUrl: widget.url,
+                        gestureNavigationEnabled: true,
+                        onWebViewCreated: (WebViewController webViewController) {
+                          _controller.complete(webViewController);
+                          _controller.future.then((value) => controllerGlobal = value);
+                        },
+                        onPageFinished: (url) {
+                          debugPrint('- webView url: $url');
+                        },
+                        javascriptChannels: <JavascriptChannel>[
+                          _toasterJavascriptChannel(context),
+                        ].toSet(),
+                        navigationDelegate: (navigation) {
+                          if (navigation.url.contains('clients_login') || navigation.url.contains('clients_logout')) {
+                            pushAndFinish(context, AuthScreen());
+                            return NavigationDecision.prevent;
+                          } else if (UrlChecker.isWhatsApp(navigation.url)) {
+                            launchUrlString(UrlHandler.whatsApp(navigation.url));
+                            return NavigationDecision.prevent;
+                          } else if (UrlChecker.isTelephone(navigation.url)) {
+                            launchUrlString(UrlHandler.telephone(navigation.url));
+                            return NavigationDecision.prevent;
+                          } else if (UrlChecker.isOtherDirectAppLink(navigation.url)) {
+                            launchUrlString(
+                              navigation.url,
+                              mode: LaunchMode.externalNonBrowserApplication,
+                            );
+                            return NavigationDecision.prevent;
+                          }
 
-                        return NavigationDecision.navigate;
-                      },
-                    ),
-                  ],
+                          return NavigationDecision.navigate;
+                        },
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
