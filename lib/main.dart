@@ -42,8 +42,7 @@ Future<void> main() async {
 
   runApp(MultiProvider(
     providers: [
-      ChangeNotifierProvider(
-          create: (context) => di.sl<LocalizationProvider>()),
+      ChangeNotifierProvider(create: (context) => di.sl<LocalizationProvider>()),
       ChangeNotifierProvider(create: (context) => di.sl<ThemeProvider>()),
       ChangeNotifierProvider(create: (context) => di.sl<AuthProvider>()..initShowWebView(), lazy: false,),
       ChangeNotifierProvider(create: (context) => di.sl<SplashProvider>()),
@@ -58,9 +57,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Locale> locals = AppConstants.languages
-        .map((e) => Locale(e.languageCode, e.countryCode))
-        .toList();
+    final List<Locale> locals = AppConstants.languages.map((e) => Locale(e.languageCode, e.countryCode)).toList();
 
     return MaterialApp(
       title: AppConstants.APP_NAME,

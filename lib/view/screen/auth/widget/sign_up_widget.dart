@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:newcairo/data/model/body/register_model.dart';
 import 'package:newcairo/localization/language_constrants.dart';
 import 'package:newcairo/provider/auth_provider.dart';
+import 'package:newcairo/util/app_constants.dart';
 import 'package:newcairo/util/dimensions.dart';
 import 'package:newcairo/view/baseWidget/button/custom_button.dart';
 import 'package:newcairo/view/baseWidget/dialog/animated_custom_dialog.dart';
@@ -51,8 +52,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding:
-          const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
       children: [
         Form(
           key: _formKey,
@@ -60,9 +60,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
             children: [
               // for first and last name
               Container(
-                margin: const EdgeInsets.only(
-                    left: Dimensions.MARGIN_SIZE_DEFAULT,
-                    right: Dimensions.MARGIN_SIZE_DEFAULT),
+                margin: const EdgeInsets.only(left: Dimensions.MARGIN_SIZE_DEFAULT, right: Dimensions.MARGIN_SIZE_DEFAULT),
                 child: Row(
                   children: [
                     Expanded(
@@ -93,9 +91,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
               // for email
               Container(
                 margin: const EdgeInsets.only(
-                    left: Dimensions.MARGIN_SIZE_DEFAULT,
-                    right: Dimensions.MARGIN_SIZE_DEFAULT,
-                    top: Dimensions.MARGIN_SIZE_SMALL),
+                    left: Dimensions.MARGIN_SIZE_DEFAULT, right: Dimensions.MARGIN_SIZE_DEFAULT, top: Dimensions.MARGIN_SIZE_SMALL),
                 child: CustomTextField(
                   hintText: getTranslated('ENTER_YOUR_EMAIL', context),
                   focusNode: _emailFocus,
@@ -109,9 +105,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
               // for mobile
               Container(
                 margin: const EdgeInsets.only(
-                    left: Dimensions.MARGIN_SIZE_DEFAULT,
-                    right: Dimensions.MARGIN_SIZE_DEFAULT,
-                    top: Dimensions.MARGIN_SIZE_SMALL),
+                    left: Dimensions.MARGIN_SIZE_DEFAULT, right: Dimensions.MARGIN_SIZE_DEFAULT, top: Dimensions.MARGIN_SIZE_SMALL),
                 child: CustomTextField(
                   hintText: getTranslated('ENTER_MOBILE_NUMBER', context),
                   focusNode: _mFocus,
@@ -125,9 +119,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
               // for address
               Container(
                 margin: const EdgeInsets.only(
-                    left: Dimensions.MARGIN_SIZE_DEFAULT,
-                    right: Dimensions.MARGIN_SIZE_DEFAULT,
-                    top: Dimensions.MARGIN_SIZE_SMALL),
+                    left: Dimensions.MARGIN_SIZE_DEFAULT, right: Dimensions.MARGIN_SIZE_DEFAULT, top: Dimensions.MARGIN_SIZE_SMALL),
                 child: CustomTextField(
                   hintText: getTranslated('add_Address', context),
                   controller: _addressController,
@@ -141,9 +133,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
               // for password
               Container(
                 margin: const EdgeInsets.only(
-                    left: Dimensions.MARGIN_SIZE_DEFAULT,
-                    right: Dimensions.MARGIN_SIZE_DEFAULT,
-                    top: Dimensions.MARGIN_SIZE_SMALL),
+                    left: Dimensions.MARGIN_SIZE_DEFAULT, right: Dimensions.MARGIN_SIZE_DEFAULT, top: Dimensions.MARGIN_SIZE_SMALL),
                 child: CustomPasswordTextField(
                   hintTxt: getTranslated('PASSWORD', context),
                   focusNode: _pFocus,
@@ -157,8 +147,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
 
         // for register button
         Container(
-          margin:
-              const EdgeInsets.only(left: 20, right: 20, bottom: 20, top: 40),
+          margin: const EdgeInsets.only(left: 20, right: 20, bottom: 20, top: 40),
           child: Provider.of<AuthProvider>(context).isLoading
               ? Center(
                   child: CircularProgressIndicator(
@@ -167,9 +156,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                     ),
                   ),
                 )
-              : CustomButton(
-                  onTap: addUser,
-                  buttonText: getTranslated('SIGN_UP', context)),
+              : CustomButton(onTap: addUser, buttonText: getTranslated('SIGN_UP', context)),
         ),
         SizedBox(
           height: 24,
@@ -187,8 +174,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
             Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => WebViewScreen(
-                      url: 'https://www.elbascet.com/newcairo/Website/policy'),
+                  builder: (context) => WebViewScreen(url: 'https://www.elbascet.com/newcairo/Website/policy'),
                 ));
           },
         ),
@@ -209,26 +195,19 @@ class _SignUpWidgetState extends State<SignUpWidget> {
       String password = _passwordController.text.trim();
 
       if (fullName.isEmpty) {
-        showCustomSnackBar(
-            getTranslated('first_name_field_is_required', context), context);
+        showCustomSnackBar(getTranslated('first_name_field_is_required', context), context);
       } else if (clientName.isEmpty) {
-        showCustomSnackBar(
-            getTranslated('last_name_field_is_required', context), context);
+        showCustomSnackBar(getTranslated('last_name_field_is_required', context), context);
       } else if (email.isEmpty) {
-        showCustomSnackBar(
-            getTranslated('EMAIL_MUST_BE_REQUIRED', context), context);
+        showCustomSnackBar(getTranslated('EMAIL_MUST_BE_REQUIRED', context), context);
       } else if (EmailChecker.isNotValid(email)) {
-        showCustomSnackBar(
-            getTranslated('enter_valid_email_address', context), context);
+        showCustomSnackBar(getTranslated('enter_valid_email_address', context), context);
       } else if (mobile.isEmpty && Platform.isAndroid) {
-        showCustomSnackBar(
-            getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
+        showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
       } else if (address.isEmpty) {
-        showCustomSnackBar(
-            getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
+        showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
       } else if (password.isEmpty) {
-        showCustomSnackBar(
-            getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
+        showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
       } else {
         Provider.of<AuthProvider>(context, listen: false).getToken();
         register.fullName = _fullNameController.text.trim();
@@ -236,26 +215,22 @@ class _SignUpWidgetState extends State<SignUpWidget> {
         register.email = _emailController.text.trim();
         register.mobile = _mobileController.text.trim();
         register.address = _addressController.text.trim();
-        register.tokenId =
-            Provider.of<AuthProvider>(context, listen: false).token;
+        register.tokenId = Provider.of<AuthProvider>(context, listen: false).token;
         register.password = _passwordController.text.trim();
-        await Provider.of<AuthProvider>(context, listen: false)
-            .registration(register, routeLogin);
+        await Provider.of<AuthProvider>(context, listen: false).registration(register, routeLogin);
       }
     } else {
       isEmailVerified = false;
     }
   }
 
-  routeLogin(
-      bool isRoute, String email, String password, String errorMessage) async {
+  routeLogin(bool isRoute, String email, String password, String errorMessage) async {
     if (isRoute) {
       Provider.of<AuthProvider>(context, listen: false).getToken();
       loginBody.email = email;
       loginBody.password = password;
       loginBody.token = Provider.of<AuthProvider>(context, listen: false).token;
-      await Provider.of<AuthProvider>(context, listen: false)
-          .login(loginBody, route);
+      await Provider.of<AuthProvider>(context, listen: false).login(loginBody, route);
     } else {
       // showCustomSnackBar(errorMessage,context);
       showAnimatedDialog(
@@ -269,18 +244,18 @@ class _SignUpWidgetState extends State<SignUpWidget> {
   }
 
   route(bool isRoute, String errorMessage) async {
-    var response =
-        await Provider.of<AuthProvider>(context, listen: false).about();
+    var isShowWebView = Provider.of<AuthProvider>(context, listen: false).isShowWebView;
     if (isRoute) {
-      if (response['fetched_about_data']['landing_page'] == "5") {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (BuildContext context) => WebViewScreen(
-                  url:
-                      'https://www.elbascet.com/newcairo/Website/home/${loginBody.token}',
-                )));
-      } else {
+      if (isShowWebView) {
         Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (BuildContext context) => HomeView()));
+          MaterialPageRoute(
+            builder: (BuildContext context) => WebViewScreen(
+              url: '${AppConstants.WEBVIEW_WITH_TOKEN_URL}/${loginBody.token}',
+            ),
+          ),
+        );
+      } else {
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => HomeView()));
       }
     } else {
       showCustomSnackBar(errorMessage, context);

@@ -3,6 +3,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:newcairo/data/model/body/login_model.dart';
 import 'package:newcairo/localization/language_constrants.dart';
 import 'package:newcairo/provider/auth_provider.dart';
+import 'package:newcairo/util/app_constants.dart';
 import 'package:newcairo/util/color_resources.dart';
 import 'package:newcairo/util/dimensions.dart';
 import 'package:newcairo/util/textStyle.dart';
@@ -43,11 +44,8 @@ class _SignInWidgetState extends State<SignInWidget> {
     _emailController = TextEditingController();
     _passwordController = TextEditingController();
     if (Provider.of<AuthProvider>(context, listen: false).user != null) {
-      _emailController!.text =
-          Provider.of<AuthProvider>(context, listen: false).user!.email ?? "";
-      _passwordController!.text =
-          Provider.of<AuthProvider>(context, listen: false).user!.password ??
-              "";
+      _emailController!.text = Provider.of<AuthProvider>(context, listen: false).user!.email ?? "";
+      _passwordController!.text = Provider.of<AuthProvider>(context, listen: false).user!.password ?? "";
     }
   }
 
@@ -64,15 +62,12 @@ class _SignInWidgetState extends State<SignInWidget> {
     return Form(
       key: _formKeyLogin,
       child: ListView(
-        padding:
-            const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
         children: [
           // for Email
           Container(
             margin: const EdgeInsets.only(
-                left: Dimensions.MARGIN_SIZE_LARGE,
-                right: Dimensions.MARGIN_SIZE_LARGE,
-                bottom: Dimensions.MARGIN_SIZE_SMALL),
+                left: Dimensions.MARGIN_SIZE_LARGE, right: Dimensions.MARGIN_SIZE_LARGE, bottom: Dimensions.MARGIN_SIZE_SMALL),
             child: CustomTextField(
               hintText: getTranslated('ENTER_YOUR_EMAIL', context),
               focusNode: _emailNode,
@@ -85,9 +80,7 @@ class _SignInWidgetState extends State<SignInWidget> {
           // for Password
           Container(
             margin: const EdgeInsets.only(
-                left: Dimensions.MARGIN_SIZE_LARGE,
-                right: Dimensions.MARGIN_SIZE_LARGE,
-                bottom: Dimensions.MARGIN_SIZE_DEFAULT),
+                left: Dimensions.MARGIN_SIZE_LARGE, right: Dimensions.MARGIN_SIZE_LARGE, bottom: Dimensions.MARGIN_SIZE_DEFAULT),
             child: CustomPasswordTextField(
               hintTxt: getTranslated('ENTER_YOUR_PASSWORD', context),
               textInputAction: TextInputAction.done,
@@ -98,9 +91,7 @@ class _SignInWidgetState extends State<SignInWidget> {
 
           // for remember and forget password
           Container(
-            margin: const EdgeInsets.only(
-                left: Dimensions.MARGIN_SIZE_SMALL,
-                right: Dimensions.MARGIN_SIZE_SMALL),
+            margin: const EdgeInsets.only(left: Dimensions.MARGIN_SIZE_SMALL, right: Dimensions.MARGIN_SIZE_SMALL),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -114,18 +105,13 @@ class _SignInWidgetState extends State<SignInWidget> {
                         onChanged: authProvider.updateRemember,
                       ),
                     ),
-                    Text(getTranslated('REMEMBER', context),
-                        style: cairoRegular),
+                    Text(getTranslated('REMEMBER', context), style: cairoRegular),
                   ],
                 ),
                 InkWell(
-                  onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (_) => ForgetPasswordScreen())),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ForgetPasswordScreen())),
                   child: Text(getTranslated('FORGET_PASSWORD', context),
-                      style: cairoRegular.copyWith(
-                          color: ColorResources.getLightSkyBlue(context))),
+                      style: cairoRegular.copyWith(color: ColorResources.getLightSkyBlue(context))),
                 ),
               ],
             ),
@@ -148,7 +134,8 @@ class _SignInWidgetState extends State<SignInWidget> {
                   )
                 : CustomButton(
                     onTap: loginUser,
-                    buttonText: getTranslated('SIGN_IN', context)),
+                    buttonText: getTranslated('SIGN_IN', context),
+                  ),
           ),
           SizedBox(
             height: 24,
@@ -166,8 +153,7 @@ class _SignInWidgetState extends State<SignInWidget> {
               Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => WebViewScreen(
-                        url: 'https://www.elbascet.com/newcairo/Website/policy'),
+                    builder: (context) => WebViewScreen(url: 'https://www.elbascet.com/newcairo/Website/policy'),
                   ));
             },
           ),
@@ -183,36 +169,31 @@ class _SignInWidgetState extends State<SignInWidget> {
       String password = _passwordController!.text.trim();
 
       if (email.isEmpty) {
-        showCustomSnackBar(
-            getTranslated('EMAIL_MUST_BE_REQUIRED', context), context);
+        showCustomSnackBar(getTranslated('EMAIL_MUST_BE_REQUIRED', context), context);
       } else if (password.isEmpty) {
-        showCustomSnackBar(
-            getTranslated('PASSWORD_MUST_BE_REQUIRED', context), context);
+        showCustomSnackBar(getTranslated('PASSWORD_MUST_BE_REQUIRED', context), context);
       } else {
         // await Provider.of<AuthProvider>(context,listen: false).getToken();
         loginBody.email = email;
         loginBody.password = password;
-        loginBody.token =
-            await FirebaseMessaging.instance.getToken();
-        await Provider.of<AuthProvider>(context, listen: false)
-            .login(loginBody, route);
+        loginBody.token = await FirebaseMessaging.instance.getToken();
+        await Provider.of<AuthProvider>(context, listen: false).login(loginBody, route);
       }
     }
   }
 
   route(bool isRoute, String errorMessage) async {
-    var response =
-        await Provider.of<AuthProvider>(context, listen: false).about();
     if (isRoute) {
-      if (response['fetched_about_data']['landing_page'] == "5") {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (BuildContext context) => WebViewScreen(
-                  url:
-                      'https://www.elbascet.com/newcairo/Website/home/${loginBody.token}',
-                )));
-      } else {
+      if (Provider.of<AuthProvider>(context, listen: false).isShowWebView) {
         Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (BuildContext context) => HomeView()));
+          MaterialPageRoute(
+            builder: (BuildContext context) => WebViewScreen(
+              url: '${AppConstants.WEBVIEW_WITH_TOKEN_URL}/${loginBody.token}',
+            ),
+          ),
+        );
+      } else {
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => HomeView()));
       }
     } else {
       // showCustomSnackBar(errorMessage,context);

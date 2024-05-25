@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:newcairo/data/model/body/login_model.dart';
 import 'package:newcairo/data/model/body/register_model.dart';
 import 'package:newcairo/data/model/response/base/api_response.dart';
@@ -8,6 +9,7 @@ import '../data/model/response/status_model.dart';
 
 class AuthProvider with ChangeNotifier {
   final AuthRepo authRepo;
+
   AuthProvider({required this.authRepo});
 
   bool _isLoading = false;
@@ -19,9 +21,13 @@ class AuthProvider with ChangeNotifier {
   bool _isFinishedShowWebView = false;
 
   int get selectedIndex => _selectedIndex;
+
   bool get isLoading => _isLoading;
+
   bool get isRemember => _isRemember;
+
   User? get user => _user;
+
   String? get token => _token;
 
   bool get isShowWebView => _isShowWebView;
@@ -34,12 +40,10 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
     ApiResponse apiResponse = await authRepo.registration(register);
     _isLoading = false;
-    if (apiResponse.response != null &&
-        apiResponse.response!.statusCode == 200) {
+    if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
       AuthModel authModel;
       authModel = AuthModel.fromJson(apiResponse.response!.data);
-      callback(authModel.status, register.email, register.password,
-          authModel.massage.toString());
+      callback(authModel.status, register.email, register.password, authModel.massage.toString());
     } else {
       callback(false, "", "", "يوجد مشكله يمكنك المحاوله في وقت لاحق");
     }
@@ -57,7 +61,7 @@ class AuthProvider with ChangeNotifier {
     }
 
     if(kDebugMode) {
-      value = false;
+      value = true;
     };
 
     _isShowWebView = value;
@@ -73,8 +77,7 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
     ApiResponse apiResponse = await authRepo.login(loginBody);
     _isLoading = false;
-    if (apiResponse.response != null &&
-        apiResponse.response!.statusCode == 200) {
+    if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
       AuthModel authModel;
       authModel = AuthModel.fromJson(apiResponse.response!.data);
       if (authModel.status!) {
@@ -133,8 +136,7 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
     ApiResponse apiResponse = await authRepo.forgetPassword(email);
     _isLoading = false;
-    if (apiResponse.response != null &&
-        apiResponse.response!.statusCode == 200) {
+    if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
       StatusModel statusModel;
       statusModel = StatusModel.fromJson(apiResponse.response!.data);
       callback(statusModel.status, statusModel.massage.toString());
