@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_webview_pro/webview_flutter.dart';
+import 'package:newcairo/helper/navigation/push_and_finish.dart';
 import '../screen/auth/auth_screen.dart';
 
 class WebViewScreen extends StatefulWidget {
@@ -101,13 +102,19 @@ class _WebViewScreenState extends State<WebViewScreen> {
                         _controller.complete(webViewController);
                         _controller.future.then((value) => controllerGlobal = value);
                       },
+                      onPageFinished: (url) {
+                        debugPrint('webView url: $url');
+                      },
                       javascriptChannels: <JavascriptChannel>[
                         _toasterJavascriptChannel(context),
                       ].toSet(),
                       navigationDelegate: (navigation) {
-                        if (navigation.url.contains('clients_logout')) {
-                          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => AuthScreen()), (route) => false);
+                        if (navigation.url.contains('clients_login') || navigation.url.contains('clients_logout')) {
+                          pushAndFinish(context, AuthScreen());
+                          return NavigationDecision.prevent;
                         }
+                        // todo: handle WhatsApp onClick
+
                         return NavigationDecision.navigate;
                       },
                     ),
