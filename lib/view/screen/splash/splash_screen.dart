@@ -29,6 +29,8 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    debugPrint('> splash initState');
+
     bool _firstTime = true;
     _onConnectivityChanged = Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> result) {
       if (!_firstTime) {
@@ -42,14 +44,9 @@ class _SplashScreenState extends State<SplashScreen> {
             textAlign: TextAlign.center,
           ),
         ));
-        if (!isNotConnected) {
-          _route();
-        }
       }
       _firstTime = false;
     });
-
-    _route();
   }
 
   @override
@@ -66,13 +63,21 @@ class _SplashScreenState extends State<SplashScreen> {
           ? Container(
               width: double.infinity,
               height: double.infinity,
-              child: Center(
-                child: Container(
-                  width: width(context) * 0.7,
-                  height: height(context) * 0.4,
-                  child: Image.asset(
-                    Images.logo,
-                    fit: BoxFit.contain,
+              child: Consumer<AuthProvider>(
+                builder: (context, authProvider, child){
+                  if(authProvider.isFinishedShowWebView) {
+                    _route();
+                  }
+                  return child!;
+                },
+                child: Center(
+                  child: Container(
+                    width: width(context) * 0.7,
+                    height: height(context) * 0.4,
+                    child: Image.asset(
+                      Images.logo,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
               ),
@@ -83,28 +88,29 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _route() {
     Provider.of<SplashProvider>(context, listen: false).initSharedPrefData();
-    Timer(Duration(seconds: 1), () async {
-      if (Provider.of<AuthProvider>(context, listen: false).isLoggedIn()) {
-        await Provider.of<AuthProvider>(context, listen: false).getUser();
-        await Provider.of<AuthProvider>(context, listen: false).getToken();
-        var token = Provider.of<AuthProvider>(context, listen: false).token;
-        log('token: $token');
-        var response = await Provider.of<AuthProvider>(context, listen: false).about();
-        final navigateWebView = response?['fetched_about_data']?['landing_page'] == "5";
-        // if (navigateWebView && kReleaseMode) {
-        if (navigateWebView) {
-          final url = '${AppConstants.WEBVIEW_WITH_TOKEN_URL}/$token';
-          Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WebViewScreen(url: url)));
-        } else {
-          Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => HomeView()));
-        }
-      } else {
-        if (Provider.of<SplashProvider>(context, listen: false).showIntro()!) {
+    Timer(
+      Duration(seconds: 1),
+      () async {
+        debugPrint('> Route');
+        if (Provider.of<AuthProvider>(context, listen: false).isLoggedIn()) {
+          await Provider.of<AuthProvider>(context, listen: false).getUser();
+          await Provider.of<AuthProvider>(context, listen: false).getToken();
+          var token = Provider.of<AuthProvider>(context, listen: false).token;
+          log('token: $token');
+          final isShowWebView = Provider.of<AuthProvider>(context, listen: false).isShowWebView;
+          // if (navigateWebView && kReleaseMode) {
+          if (isShowWebView) {
+            final url = '${AppConstants.WEBVIEW_WITH_TOKEN_URL}/$token';
+            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WebViewScreen(url: url)));
+          } else {
+            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => HomeView()));
+          }
+        } else if (Provider.of<SplashProvider>(context, listen: false).showIntro()!) {
           Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => AuthScreen()));
         } else {
           Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => AuthScreen()), (route) => false);
         }
-      }
-    });
+      },
+    );
   }
 }

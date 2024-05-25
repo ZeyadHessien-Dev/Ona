@@ -15,12 +15,18 @@ class AuthProvider with ChangeNotifier {
   int _selectedIndex = 0;
   User? _user;
   String? _token;
+  bool _isShowWebView = false;
+  bool _isFinishedShowWebView = false;
 
   int get selectedIndex => _selectedIndex;
   bool get isLoading => _isLoading;
   bool get isRemember => _isRemember;
   User? get user => _user;
   String? get token => _token;
+
+  bool get isShowWebView => _isShowWebView;
+
+  bool get isFinishedShowWebView => _isFinishedShowWebView;
 
   /// registration
   Future registration(RegisterModel register, Function callback) async {
@@ -40,15 +46,25 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future about() async {
-    notifyListeners();
-    ApiResponse apiResponse = await authRepo.about();
+  Future<bool> initShowWebView() async {
+    bool value = false;
+
+    final apiResponse = await authRepo.about();
+
     _isLoading = false;
-    if (apiResponse.response != null &&
-        apiResponse.response!.statusCode == 200) {
-      return apiResponse.response!.data;
-    } else {}
+    if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
+      value = apiResponse.response!.data?['fetched_about_data']?['landing_page'] == "5";
+    }
+
+    if(kDebugMode) {
+      value = false;
+    };
+
+    _isShowWebView = value;
+    _isFinishedShowWebView = true;
     notifyListeners();
+    debugPrint('> init isShow webView');
+    return value;
   }
 
   /// login with email && password  **
