@@ -37,24 +37,25 @@ class _WebViewScreenState extends State<WebViewScreen> {
       return Future.value(false);
     } else if (!widget.showAppBar) {
       showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-                title: Text('Do you want to exit'),
-                actions: <Widget>[
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: Text('No'),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      SystemNavigator.pop();
-                    },
-                    child: Text('Yes'),
-                  ),
-                ],
-              ));
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text('Do you want to exit'),
+          actions: <Widget>[
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: Text('No'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                SystemNavigator.pop();
+              },
+              child: Text('Yes'),
+            ),
+          ],
+        ),
+      );
       return Future.value(true);
     } else {
       return Future.value(true);
@@ -76,8 +77,13 @@ class _WebViewScreenState extends State<WebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () => goBack(context),
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        if (didPop) return;
+
+        await goBack(context);
+      },
       child: Scaffold(
         appBar: widget.showAppBar ? AppBar() : null,
         backgroundColor: Theme.of(context).primaryColor,

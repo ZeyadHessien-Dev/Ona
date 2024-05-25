@@ -1,8 +1,10 @@
 // ignore_for_file: prefer_final_fields, prefer_const_constructors, sized_box_for_whitespace, use_key_in_widget_constructors, avoid_print, curly_braces_in_flow_control_structures
 import 'dart:async';
 import 'dart:developer';
+import 'package:flutter/foundation.dart';
 import 'package:newcairo/localization/language_constrants.dart';
 import 'package:newcairo/provider/auth_provider.dart';
+import 'package:newcairo/util/app_constants.dart';
 import 'package:newcairo/util/images.dart';
 import 'package:newcairo/util/responsive.dart';
 import 'package:newcairo/view/screen/auth/auth_screen.dart';
@@ -16,6 +18,7 @@ import '../../baseWidget/web_view_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   static const routeName = "SplashScreen";
+
   @override
   _SplashScreenState createState() => _SplashScreenState();
 }
@@ -28,22 +31,15 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     bool _firstTime = true;
-    _onConnectivityChanged = Connectivity()
-        .onConnectivityChanged
-        .listen((ConnectivityResult result) {
+    _onConnectivityChanged = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
       if (!_firstTime) {
-        bool isNotConnected = result != ConnectivityResult.wifi &&
-            result != ConnectivityResult.mobile;
-        isNotConnected
-            ? SizedBox()
-            : ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        bool isNotConnected = result != ConnectivityResult.wifi && result != ConnectivityResult.mobile;
+        isNotConnected ? SizedBox() : ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           backgroundColor: isNotConnected ? Colors.red : Colors.green,
           duration: Duration(seconds: isNotConnected ? 6000 : 3),
           content: Text(
-            isNotConnected
-                ? getTranslated('no_connection', context)
-                : getTranslated('connected', context),
+            isNotConnected ? getTranslated('no_connection', context) : getTranslated('connected', context),
             textAlign: TextAlign.center,
           ),
         ));
@@ -93,27 +89,21 @@ class _SplashScreenState extends State<SplashScreen> {
         await Provider.of<AuthProvider>(context, listen: false).getUser();
         await Provider.of<AuthProvider>(context, listen: false).getToken();
         var token = Provider.of<AuthProvider>(context, listen: false).token;
-        log(token ?? 'null');
-        var response =
-            await Provider.of<AuthProvider>(context, listen: false).about();
-        if (response?['fetched_about_data']?['landing_page'] == "5") {
-          Navigator.of(context).pushReplacement(MaterialPageRoute(
-              builder: (BuildContext context) => WebViewScreen(
-                    url:
-                        'https://www.elbascet.com/newcairo/Website/home/$token',
-                  )));
+        log('token: $token');
+        var response = await Provider.of<AuthProvider>(context, listen: false).about();
+        final navigateWebView = response?['fetched_about_data']?['landing_page'] == "5";
+        // if (navigateWebView && kReleaseMode) {
+        if (navigateWebView) {
+          final url = '${AppConstants.WEBVIEW_WITH_TOKEN_URL}/$token';
+          Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WebViewScreen(url: url)));
         } else {
-          Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (BuildContext context) => HomeView()));
+          Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => HomeView()));
         }
       } else {
         if (Provider.of<SplashProvider>(context, listen: false).showIntro()!) {
-          Navigator.of(context).pushReplacement(MaterialPageRoute(
-              builder: (BuildContext context) => AuthScreen()));
+          Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => AuthScreen()));
         } else {
-          Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (context) => AuthScreen()),
-              (route) => false);
+          Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => AuthScreen()), (route) => false);
         }
       }
     });
