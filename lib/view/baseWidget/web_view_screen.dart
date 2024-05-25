@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_webview_pro/webview_flutter.dart';
 import 'package:newcairo/helper/navigation/push_and_finish.dart';
+import 'package:newcairo/helper/url_helper.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 import '../screen/auth/auth_screen.dart';
 
 class WebViewScreen extends StatefulWidget {
@@ -103,7 +105,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
                         _controller.future.then((value) => controllerGlobal = value);
                       },
                       onPageFinished: (url) {
-                        debugPrint('webView url: $url');
+                        debugPrint('- webView url: $url');
                       },
                       javascriptChannels: <JavascriptChannel>[
                         _toasterJavascriptChannel(context),
@@ -112,8 +114,19 @@ class _WebViewScreenState extends State<WebViewScreen> {
                         if (navigation.url.contains('clients_login') || navigation.url.contains('clients_logout')) {
                           pushAndFinish(context, AuthScreen());
                           return NavigationDecision.prevent;
+                        } else if (UrlChecker.isWhatsApp(navigation.url)) {
+                          launchUrlString(UrlHandler.whatsApp(navigation.url));
+                          return NavigationDecision.prevent;
+                        } else if (UrlChecker.isTelephone(navigation.url)) {
+                          launchUrlString(UrlHandler.telephone(navigation.url));
+                          return NavigationDecision.prevent;
+                        } else if (UrlChecker.isOtherDirectAppLink(navigation.url)) {
+                          launchUrlString(
+                            navigation.url,
+                            mode: LaunchMode.externalNonBrowserApplication,
+                          );
+                          return NavigationDecision.prevent;
                         }
-                        // todo: handle WhatsApp onClick
 
                         return NavigationDecision.navigate;
                       },
