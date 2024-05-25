@@ -137,9 +137,18 @@ class _SignInWidgetState extends State<SignInWidget> {
                     buttonText: getTranslated('SIGN_IN', context),
                   ),
           ),
-          SizedBox(
-            height: 24,
-          ),
+          // const SizedBox(height: 12),
+          if (Provider.of<AuthProvider>(context, listen: false).isShowWebView)
+            TextButton(
+              onPressed: () {
+                final url = AppConstants.DOMAIN;
+                Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WebViewScreen(url: url)));
+              },
+              child: Text(
+                getTranslated('CONTINUE_AS_GUEST', context),
+              ),
+            ),
+          SizedBox(height: 24),
           // for change language
           // TitleButton(
           //   image: Images.language,
