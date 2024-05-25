@@ -6,9 +6,10 @@ class AppConstants {
 
   // ALL URLs
   // static const String BASE_URL = 'https://www.gddeaf.net/App_api/';
-  static const String _DOMAIN = 'https://www.elbascet.com/newcairo';
-  static const String BASE_URL = '$_DOMAIN/App_api/';
-  static const String BASE_URL_IMAGE = "$_DOMAIN/uploads/";
+  static const String DOMAIN = 'https://www.elbascet.com/newcairo';
+  static const String BASE_URL = '$DOMAIN/App_api/';
+  static const String BASE_URL_IMAGE = "$DOMAIN/uploads/";
+  static const String WEBVIEW_WITH_TOKEN_URL = "$DOMAIN/Website/home";
 
   static const String GET_PRODUCT_URL = 'get_product';
   static const String getAbout = 'about';
