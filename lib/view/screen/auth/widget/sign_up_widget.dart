@@ -15,7 +15,6 @@ import '../../../../data/model/body/login_model.dart';
 import '../../../../helper/email_checker.dart';
 import '../../../../util/images.dart';
 import '../../../baseWidget/dialog/error_alert_dialog.dart';
-import '../../../baseWidget/dialog/language_dialog.dart';
 import '../../../baseWidget/show_custom_snakbar.dart';
 import '../../../baseWidget/web_view_screen.dart';
 import '../../../setting/settings_screen.dart';
@@ -175,12 +174,12 @@ class _SignUpWidgetState extends State<SignUpWidget> {
         SizedBox(
           height: 24,
         ),
-        // for change language
-        TitleButton(
-          image: Images.language,
-          title: getTranslated('choose_language', context),
-          onTap: () => showAnimatedDialog(context, LanguageDialog()),
-        ),
+        // // for change language
+        // TitleButton(
+        //   image: Images.language,
+        //   title: getTranslated('choose_language', context),
+        //   onTap: () => showAnimatedDialog(context, LanguageDialog()),
+        // ),
         TitleButton(
           image: Images.about,
           title: getTranslated('Privacy Policy', context),
