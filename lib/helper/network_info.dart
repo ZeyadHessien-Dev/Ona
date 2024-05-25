@@ -8,7 +8,7 @@ class NetworkInfo {
   NetworkInfo(this.connectivity);
 
   Future<bool> get isConnected async {
-    ConnectivityResult _result = await connectivity.checkConnectivity();
+    final _result = await connectivity.checkConnectivity();
     return _result != ConnectivityResult.none;
   }
 
@@ -26,11 +26,11 @@ class NetworkInfo {
     bool _firstTime = true;
     Connectivity()
         .onConnectivityChanged
-        .listen((ConnectivityResult result) async {
+        .listen((List<ConnectivityResult> result) async {
       if (!_firstTime) {
         //bool isNotConnected = result != ConnectivityResult.wifi && result != ConnectivityResult.mobile;
         bool isNotConnected;
-        if (result == ConnectivityResult.none) {
+        if (result.contains(ConnectivityResult.none)) {
           isNotConnected = true;
         } else {
           isNotConnected = !await _updateConnectivityStatus();
