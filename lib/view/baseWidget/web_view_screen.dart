@@ -117,6 +117,8 @@ class _WebViewScreenState extends State<WebViewScreen> {
                           _toasterJavascriptChannel(context),
                         ].toSet(),
                         navigationDelegate: (navigation) {
+                          debugPrint('> navigationDelegate: ${navigation.url}');
+
                           if (navigation.url.contains('clients_login') || navigation.url.contains('clients_logout')) {
                             pushAndFinish(context, AuthScreen());
                             return NavigationDecision.prevent;
@@ -124,9 +126,12 @@ class _WebViewScreenState extends State<WebViewScreen> {
                             launchUrlString(UrlHandler.whatsApp(navigation.url));
                             return NavigationDecision.prevent;
                           } else if (UrlChecker.isTelephone(navigation.url)) {
+                            // todo: handle issue cannot open on iOS
                             launchUrlString(UrlHandler.telephone(navigation.url));
                             return NavigationDecision.prevent;
                           } else if (UrlChecker.isOtherDirectAppLink(navigation.url)) {
+                            // todo: http://maps.apple.com/?ll=50.894967,4.341626
+                            // todo: handle issue cannot open on iOS | Google maps
                             launchUrlString(
                               navigation.url,
                               mode: LaunchMode.externalNonBrowserApplication,
