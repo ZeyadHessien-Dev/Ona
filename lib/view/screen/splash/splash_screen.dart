@@ -64,8 +64,8 @@ class _SplashScreenState extends State<SplashScreen> {
               width: double.infinity,
               height: double.infinity,
               child: Consumer<AuthProvider>(
-                builder: (context, authProvider, child){
-                  if(authProvider.isFinishedShowWebView) {
+                builder: (context, authProvider, child) {
+                  if (authProvider.isFinishedShowWebView) {
                     _route();
                   }
                   return child!;

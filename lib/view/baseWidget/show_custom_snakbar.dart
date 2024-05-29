@@ -13,9 +13,11 @@ void showCustomSnackBar(String message, BuildContext context, {bool isError = tr
           ),
           behavior: SnackBarBehavior.floating,
           margin: EdgeInsets.only(
-              bottom: height(context) - height(context)*0.22,
+              // bottom: height(context) - height(context)*0.22,
+              bottom: 20,
               right: 20,
-              left: 20),
+              left: 20,
+          ),
           backgroundColor: isError ? ColorResources.RED : ColorResources.GREEN,
           content: Text(message,textAlign: TextAlign.center)
       )

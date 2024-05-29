@@ -9,6 +9,7 @@ import 'package:newcairo/provider/auth_provider.dart';
 import 'package:newcairo/util/app_constants.dart';
 import 'package:newcairo/util/dimensions.dart';
 import 'package:newcairo/view/baseWidget/button/custom_button.dart';
+import 'package:newcairo/view/baseWidget/custom_drop_down_field.dart';
 import 'package:newcairo/view/baseWidget/dialog/animated_custom_dialog.dart';
 import 'package:newcairo/view/baseWidget/textfield/custom_password_textfield.dart';
 import 'package:newcairo/view/baseWidget/textfield/custom_textfield.dart';
@@ -139,7 +140,10 @@ class _SignUpWidgetState extends State<SignUpWidget> {
               // for password
               Container(
                 margin: const EdgeInsets.only(
-                    left: Dimensions.MARGIN_SIZE_DEFAULT, right: Dimensions.MARGIN_SIZE_DEFAULT, top: Dimensions.MARGIN_SIZE_SMALL),
+                  left: Dimensions.MARGIN_SIZE_DEFAULT,
+                  right: Dimensions.MARGIN_SIZE_DEFAULT,
+                  top: Dimensions.MARGIN_SIZE_SMALL,
+                ),
                 child: CustomPasswordTextField(
                   hintTxt: getTranslated('PASSWORD', context),
                   focusNode: _pFocus,
@@ -156,71 +160,31 @@ class _SignUpWidgetState extends State<SignUpWidget> {
           builder: (context, areaProvider, _) {
             final enabled = areaProvider.governorates.isNotEmpty;
 
-            return Container(
-              margin: const EdgeInsets.only(
-                left: Dimensions.MARGIN_SIZE_DEFAULT,
-                right: Dimensions.MARGIN_SIZE_DEFAULT,
-                top: Dimensions.MARGIN_SIZE_SMALL,
-              ),
-              decoration: BoxDecoration(
-                color: Theme.of(context).highlightColor,
-                borderRadius: BorderRadius.circular(6),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
-                    spreadRadius: 1,
-                    blurRadius: 7,
-                    offset: Offset(0, 1),
-                  ),
-                ],
-              ),
-              padding: const EdgeInsets.symmetric(
-                horizontal: Dimensions.PADDING_SIZE_DEFAULT,
-              ),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.account_box,
-                    // color: kMainColor,
-                    // size: AppSize.s25,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: DropdownButton<GovernorateModel>(
-                      hint: Text('main_area'.tr(context)),
-                      value: areaProvider.selectedGovernorate,
-                      items: areaProvider.governorates.map((gov) {
-                        return DropdownMenuItem(
-                          value: gov,
-                          child: Text(gov.title),
-                        );
-                      }).toList(),
-                      onChanged: enabled
-                          ? (gov) async {
-                              if (gov == null) ;
-                              areaProvider.selectGovernorate(gov!);
-                            }
-                          : null,
-                      isExpanded: true,
-                      selectedItemBuilder: (context) {
-                        return areaProvider.governorates.map<Widget>((item) {
-                          // This is the widget that will be shown when you select an item.
-                          // Here custom text style, alignment and layout size can be applied
-                          // to selected item string.
-                          return Container(
-                            alignment: AlignmentDirectional.centerStart,
-                            // constraints: const BoxConstraints(maxWidth: 100),
-                            child: Text(
-                              item.title,
-                              style: Theme.of(context).textTheme.bodyLarge,
-                              maxLines: 2,
-                            ),
-                          );
-                        }).toList();
-                      },
-                    ),
-                  ),
-                ],
+            return Padding(
+              padding: const EdgeInsets.only(top: Dimensions.MARGIN_SIZE_SMALL),
+              child: CustomDropDownField<GovernorateModel>(
+                items: areaProvider.governorates,
+                title: 'main_area'.tr(context),
+                initSelection: areaProvider.selectedGovernorate,
+                isSelected: (item, selected) => item.id == selected?.id,
+                onItemSelected: (gov) {
+                  areaProvider.selectGovernorate(gov);
+                },
+                enabled: enabled,
+                selectedItemTitle: (item) => item.title,
+                onClear: areaProvider.selectedGovernorate != null
+                    ? () {
+                        areaProvider.clearSelection();
+                        FocusScope.of(context).unfocus();
+                      }
+                    : null,
+                hintText: 'main_area'.tr(context),
+                validator: (value) {
+                  if (value!.isEmpty || context.read<AreaProvider>().selectedGovernorate == null) {
+                    return 'main_area_required'.tr(context);
+                  }
+                  return null;
+                },
               ),
             );
           },
@@ -231,79 +195,36 @@ class _SignUpWidgetState extends State<SignUpWidget> {
           builder: (context, areaProvider, _) {
             final enabled = areaProvider.selectedGovernorate != null && areaProvider.areas.isNotEmpty;
 
-            return Container(
-              margin: const EdgeInsets.only(
-                left: Dimensions.MARGIN_SIZE_DEFAULT,
-                right: Dimensions.MARGIN_SIZE_DEFAULT,
-                top: Dimensions.MARGIN_SIZE_SMALL,
-              ),
-              decoration: BoxDecoration(
-                color: Theme.of(context).highlightColor,
-                borderRadius: BorderRadius.circular(6),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
-                    spreadRadius: 1,
-                    blurRadius: 7,
-                    offset: Offset(0, 1),
-                  ),
-                ],
-              ),
-              padding: const EdgeInsets.symmetric(
-                horizontal: Dimensions.PADDING_SIZE_DEFAULT,
-              ),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.account_box,
-                    // color: kMainColor,
-                    // size: AppSize.s25,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: DropdownButton<AreaModel>(
-                      hint: Text('sub_area'.tr(context)),
-                      value: areaProvider.selectedArea,
-                      items: areaProvider.getAreasInSelectedGov.map((area) {
-                        return DropdownMenuItem(
-                          value: area,
-                          child: Text(area.title),
-                        );
-                      }).toList(),
-                      onChanged: enabled
-                          ? (area) async {
-                              if (area == null) ;
-                              areaProvider.selectArea(area!);
-                            }
-                          : null,
-                      isExpanded: true,
-                      selectedItemBuilder: (context) {
-                        return areaProvider.getAreasInSelectedGov.map<Widget>((item) {
-                          // This is the widget that will be shown when you select an item.
-                          // Here custom text style, alignment and layout size can be applied
-                          // to selected item string.
-                          return Container(
-                            alignment: AlignmentDirectional.centerStart,
-                            // constraints: const BoxConstraints(maxWidth: 100),
-                            child: Text(
-                              item.title,
-                              style: Theme.of(context).textTheme.bodyLarge,
-                              maxLines: 1,
-                            ),
-                          );
-                        }).toList();
-                      },
-                    ),
-                  ),
-                ],
-              ),
+            return CustomDropDownField<AreaModel>(
+              items: areaProvider.getAreasInSelectedGov,
+              title: 'sub_area'.tr(context),
+              initSelection: areaProvider.selectedArea,
+              isSelected: (item, selected) => item.id == selected?.id,
+              onItemSelected: (area) {
+                areaProvider.selectArea(area);
+              },
+              enabled: enabled,
+              selectedItemTitle: (item) => item.title,
+              onClear: areaProvider.selectedArea != null
+                  ? () {
+                      areaProvider.clearArea();
+                      FocusScope.of(context).unfocus();
+                    }
+                  : null,
+              hintText: 'sub_area'.tr(context),
+              validator: (value) {
+                if (value!.isEmpty || context.read<AreaProvider>().selectedGovernorate == null) {
+                  return 'sub_area_required'.tr(context);
+                }
+                return null;
+              },
             );
           },
         ),
 
         // for register button
         Container(
-          margin: const EdgeInsets.only(left: 20, right: 20, bottom: 20, top: 40),
+          margin: const EdgeInsets.only(left: 20, right: 20, bottom: 20, top: 20),
           child: Provider.of<AuthProvider>(context).isLoading
               ? Center(
                   child: CircularProgressIndicator(
@@ -339,6 +260,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
   }
 
   addUser() async {
+    FocusScope.of(context).unfocus();
     if (_formKey!.currentState!.validate()) {
       _formKey!.currentState!.save();
       isEmailVerified = true;

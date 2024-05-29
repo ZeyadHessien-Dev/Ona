@@ -42,6 +42,11 @@ class AreaProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void clearArea() async {
+    _selectedArea = null;
+    notifyListeners();
+  }
+
   void clearSelection() async {
     _selectedArea = null;
     _selectedGovernorate = null;
