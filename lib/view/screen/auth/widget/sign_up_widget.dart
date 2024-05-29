@@ -394,7 +394,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
       loginBody.email = email;
       loginBody.password = password;
       loginBody.token = Provider.of<AuthProvider>(context, listen: false).token;
-      // todo: clear register data
+      // clear register data
       Provider.of<AreaProvider>(context, listen: false).clearSelection();
 
       await Provider.of<AuthProvider>(context, listen: false).login(loginBody, route);

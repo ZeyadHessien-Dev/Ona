@@ -12,15 +12,22 @@ import 'package:newcairo/view/screen/auth/widget/sign_up_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class AuthScreen extends StatelessWidget {
+class AuthScreen extends StatefulWidget {
   final int initialPage;
+
   AuthScreen({this.initialPage = 0});
 
   @override
-  Widget build(BuildContext context) {
-    Provider.of<AuthProvider>(context, listen: false).isRemember;
-    PageController _pageController = PageController(initialPage: initialPage);
+  State<AuthScreen> createState() => _AuthScreenState();
+}
 
+class _AuthScreenState extends State<AuthScreen> {
+    late PageController _pageController = PageController(initialPage: widget.initialPage);
+    final animationDuration = Duration(milliseconds: 300);
+
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         clipBehavior: Clip.none,
@@ -28,10 +35,7 @@ class AuthScreen extends StatelessWidget {
           // background
           Provider.of<ThemeProvider>(context).darkTheme
               ? SizedBox()
-              : Image.asset(Images.background_auth,
-                  fit: BoxFit.fill,
-                  height: height(context),
-                  width: width(context)),
+              : Image.asset(Images.background_auth, fit: BoxFit.fill, height: height(context), width: width(context)),
 
           Consumer<AuthProvider>(
             builder: (context, auth, child) => SafeArea(
@@ -60,8 +64,7 @@ class AuthScreen extends StatelessWidget {
                           left: 0,
                           child: Container(
                             width: MediaQuery.of(context).size.width,
-                            margin: EdgeInsets.only(
-                                right: Dimensions.FONT_SIZE_LARGE),
+                            margin: EdgeInsets.only(right: Dimensions.FONT_SIZE_LARGE),
                             height: 1,
                             color: ColorResources.getGainsBoro(context),
                           ),
@@ -70,44 +73,34 @@ class AuthScreen extends StatelessWidget {
                           builder: (context, authProvider, child) => Row(
                             children: [
                               InkWell(
-                                onTap: () => _pageController.animateToPage(0,
-                                    duration: Duration(seconds: 1),
-                                    curve: Curves.easeInOut),
+                                onTap: () => _pageController.animateToPage(0, duration: animationDuration, curve: Curves.easeInOut),
                                 child: Column(
                                   children: [
-                                    Text(getTranslated('SIGN_IN', context),
-                                        style: authProvider.selectedIndex == 0
-                                            ? cairoSemiBold
-                                            : cairoRegular),
+                                    Text(
+                                      getTranslated('SIGN_IN', context),
+                                      style: authProvider.selectedIndex == 0 ? cairoSemiBold : cairoRegular,
+                                    ),
                                     Container(
                                       height: 1,
                                       width: 60,
                                       margin: EdgeInsets.only(top: 8),
-                                      color: authProvider.selectedIndex == 0
-                                          ? Theme.of(context).primaryColor
-                                          : Colors.transparent,
+                                      color: authProvider.selectedIndex == 0 ? Theme.of(context).primaryColor : Colors.transparent,
                                     ),
                                   ],
                                 ),
                               ),
                               WSpacer(30),
                               InkWell(
-                                onTap: () => _pageController.animateToPage(1,
-                                    duration: Duration(seconds: 1),
-                                    curve: Curves.easeInOut),
+                                onTap: () => _pageController.animateToPage(1, duration: animationDuration, curve: Curves.easeInOut),
                                 child: Column(
                                   children: [
                                     Text(getTranslated('SIGN_UP', context),
-                                        style: authProvider.selectedIndex == 1
-                                            ? cairoSemiBold
-                                            : cairoRegular),
+                                        style: authProvider.selectedIndex == 1 ? cairoSemiBold : cairoRegular),
                                     Container(
                                         height: 1,
                                         width: 50,
                                         margin: EdgeInsets.only(top: 8),
-                                        color: authProvider.selectedIndex == 1
-                                            ? Theme.of(context).primaryColor
-                                            : Colors.transparent),
+                                        color: authProvider.selectedIndex == 1 ? Theme.of(context).primaryColor : Colors.transparent),
                                   ],
                                 ),
                               ),
@@ -121,8 +114,7 @@ class AuthScreen extends StatelessWidget {
                   // show login or register widget
                   Expanded(
                     child: Consumer<AuthProvider>(
-                      builder: (context, authProvider, child) =>
-                          PageView.builder(
+                      builder: (context, authProvider, child) => PageView.builder(
                         itemCount: 2,
                         controller: _pageController,
                         itemBuilder: (context, index) {
