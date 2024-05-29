@@ -322,5 +322,7 @@
   "error_occurred": "Error Occurred!",
   "currency": "EGP",
   "description": "Description",
-  "privacy_policy": "Privacy policy"
+  "privacy_policy": "Privacy policy",
+  "main_area": "Main area",
+  "sub_area": "Sub-area"
 }

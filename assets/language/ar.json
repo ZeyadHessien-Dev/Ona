@@ -319,5 +319,7 @@
   "error_occurred": "حدث خطأ",
   "currency": "جنيه",
   "description": "وصف",
-  "privacy_policy": "سياسة الخصوصية"
+  "privacy_policy": "سياسة الخصوصية",
+  "main_area": "المنطقة الرئيسية",
+  "sub_area": "المنطقة الفرعية"
 }

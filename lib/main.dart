@@ -4,6 +4,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:newcairo/di_container.dart';
 import 'package:newcairo/helper/custom_delegate.dart';
 import 'package:newcairo/localization/app_localization.dart';
+import 'package:newcairo/provider/area_provider.dart';
 import 'package:newcairo/provider/auth_provider.dart';
 import 'package:newcairo/provider/localization_provider.dart';
 import 'package:newcairo/provider/product_provider.dart';
@@ -47,6 +48,7 @@ Future<void> main() async {
       ChangeNotifierProvider(create: (context) => di.sl<AuthProvider>()..initShowWebView(), lazy: false,),
       ChangeNotifierProvider(create: (context) => di.sl<SplashProvider>()),
       ChangeNotifierProvider(create: (context) => di.sl<ProductProvider>()),
+      ChangeNotifierProvider(create: (context) => di.sl<AreaProvider>()),
     ],
     child: const MyApp(),
   ));

@@ -1,9 +1,11 @@
 import 'package:newcairo/data/datasource/remote/dio/dio_client.dart';
 import 'package:newcairo/data/datasource/remote/dio/logging_interceptor.dart';
+import 'package:newcairo/data/repository/area_repo.dart';
 import 'package:newcairo/data/repository/auth_repo.dart';
 import 'package:newcairo/data/repository/product_repo.dart';
 import 'package:newcairo/data/repository/splash_repo.dart';
 import 'package:newcairo/helper/network_info.dart';
+import 'package:newcairo/provider/area_provider.dart';
 import 'package:newcairo/provider/auth_provider.dart';
 import 'package:newcairo/provider/localization_provider.dart';
 import 'package:newcairo/provider/product_provider.dart';
@@ -26,22 +28,21 @@ Future<void> init() async {
 
   // Core
   sl.registerLazySingleton(() => NetworkInfo(sl()));
-  sl.registerLazySingleton(() => DioClient(AppConstants.BASE_URL, sl(),
-      loggingInterceptor: sl(), sharedPreferences: sl()));
+  sl.registerLazySingleton(() => DioClient(AppConstants.BASE_URL, sl(), loggingInterceptor: sl(), sharedPreferences: sl()));
 
   // Repository
-  sl.registerLazySingleton(
-      () => SplashRepo(sharedPreferences: sl(), dioClient: sl()));
-  sl.registerLazySingleton(
-      () => AuthRepo(dioClient: sl(), sharedPreferences: sl()));
+  sl.registerLazySingleton(() => SplashRepo(sharedPreferences: sl(), dioClient: sl()));
+  sl.registerLazySingleton(() => AuthRepo(dioClient: sl(), sharedPreferences: sl()));
   sl.registerLazySingleton(() => HomeRepo(dioClient: sl()));
   sl.registerLazySingleton(() => ProductRepo(dioClient: sl()));
+  sl.registerLazySingleton(() => AreaRepo(dioClient: sl()));
   // Provider
   sl.registerFactory(() => ThemeProvider(sharedPreferences: sl()));
   sl.registerFactory(() => LocalizationProvider(sharedPreferences: sl()));
   sl.registerFactory(() => SplashProvider(splashRepo: sl()));
   sl.registerFactory(() => AuthProvider(authRepo: sl()));
   sl.registerFactory(() => ProductProvider(productRepo: sl()));
+  sl.registerFactory(() => AreaProvider(areaRepo: sl()));
 
   // External
   sl.registerLazySingleton(() => sharedPreferences);

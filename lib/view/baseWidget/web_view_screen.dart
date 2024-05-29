@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_webview_pro/webview_flutter.dart';
+import 'package:newcairo/helper/logout.dart';
 import 'package:newcairo/helper/navigation/push_and_finish.dart';
 import 'package:newcairo/helper/url_helper.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -120,7 +121,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
                           debugPrint('> navigationDelegate: ${navigation.url}');
 
                           if (navigation.url.contains('clients_login') || navigation.url.contains('clients_logout')) {
-                            pushAndFinish(context, AuthScreen());
+                            logout();
                             return NavigationDecision.prevent;
                           } else if (UrlChecker.isWhatsApp(navigation.url)) {
                             launchUrlString(UrlHandler.whatsApp(navigation.url));

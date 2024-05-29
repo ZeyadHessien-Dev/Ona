@@ -16,8 +16,7 @@ class DeleteAccountConfirmationDialog extends StatelessWidget {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 18, vertical: 30),
-          child: Text(getTranslated('delete_account', context),
-              style: cairoBold, textAlign: TextAlign.center),
+          child: Text(getTranslated('delete_account', context), style: cairoBold, textAlign: TextAlign.center),
         ),
         Divider(height: 1, color: ColorResources.HINT_TEXT_COLOR),
         Row(children: [
@@ -37,25 +36,17 @@ class DeleteAccountConfirmationDialog extends StatelessWidget {
               // else if(Provider.of<AuthProvider>(context, listen: false).user!.signWith == 3){
               //   Provider.of<FacebookLoginProvider>(context, listen: false).logOut();
               // }
-              Provider.of<AuthProvider>(context, listen: false)
-                  .clearUser()
-                  .then((condition) {
+              Provider.of<AuthProvider>(context, listen: false).clearUser().then((condition) {
                 Navigator.pop(context);
                 Provider.of<AuthProvider>(context, listen: false).clearUser();
-                Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(builder: (context) => AuthScreen()),
-                    (route) => false);
+                Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => AuthScreen()), (route) => false);
               });
             },
             child: Container(
               padding: EdgeInsets.all(8),
               alignment: Alignment.center,
-              decoration: BoxDecoration(
-                  borderRadius:
-                      BorderRadius.only(bottomLeft: Radius.circular(10))),
-              child: Text(getTranslated('YES', context),
-                  style: cairoBold.copyWith(
-                      color: Theme.of(context).primaryColor)),
+              decoration: BoxDecoration(borderRadius: BorderRadius.only(bottomLeft: Radius.circular(10))),
+              child: Text(getTranslated('YES', context), style: cairoBold.copyWith(color: Theme.of(context).primaryColor)),
             ),
           )),
 
@@ -66,12 +57,8 @@ class DeleteAccountConfirmationDialog extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(8),
               alignment: Alignment.center,
-              decoration: BoxDecoration(
-                  color: ColorResources.RED,
-                  borderRadius:
-                      BorderRadius.only(bottomRight: Radius.circular(10))),
-              child: Text(getTranslated('NO', context),
-                  style: cairoBold.copyWith(color: ColorResources.WHITE)),
+              decoration: BoxDecoration(color: ColorResources.RED, borderRadius: BorderRadius.only(bottomRight: Radius.circular(10))),
+              child: Text(getTranslated('NO', context), style: cairoBold.copyWith(color: ColorResources.WHITE)),
             ),
           )),
         ]),

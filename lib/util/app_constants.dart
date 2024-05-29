@@ -42,6 +42,8 @@ class AppConstants {
   static const String GET_SUGGESTED_PRODUCTS_URI = 'get_suggest_product';
   static const String ADD_SUGGESTED_PRODUCTS_URI = 'add_suggest_product';
   static const String CHECK_COUPON_URI = 'check_copon';
+  static const String GET_GOVERNORATES = 'get_gov';
+  static const String GET_AREAS = 'get_areass';
 
   // Payment gateway
   static const String PAYMOB_BASE_URL = 'https://accept.paymob.com/api';

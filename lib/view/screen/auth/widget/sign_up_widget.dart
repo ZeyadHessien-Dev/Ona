@@ -1,7 +1,10 @@
 import 'dart:io';
 
 import 'package:newcairo/data/model/body/register_model.dart';
+import 'package:newcairo/data/model/response/area_model.dart';
+import 'package:newcairo/data/model/response/governorate_model.dart';
 import 'package:newcairo/localization/language_constrants.dart';
+import 'package:newcairo/provider/area_provider.dart';
 import 'package:newcairo/provider/auth_provider.dart';
 import 'package:newcairo/util/app_constants.dart';
 import 'package:newcairo/util/dimensions.dart';
@@ -32,7 +35,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
   final TextEditingController _mobileController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  GlobalKey<FormState>? _formKey;
+  GlobalKey<FormState>? _formKey = GlobalKey<FormState>();
   final FocusNode _fNameFocus = FocusNode();
   final FocusNode _cNameFocus = FocusNode();
   final FocusNode _emailFocus = FocusNode();
@@ -46,7 +49,10 @@ class _SignUpWidgetState extends State<SignUpWidget> {
   @override
   void initState() {
     super.initState();
-    _formKey = GlobalKey<FormState>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<AreaProvider>(context, listen: false).getGovernorates();
+      Provider.of<AreaProvider>(context, listen: false).getAreas();
+    });
   }
 
   @override
@@ -145,6 +151,156 @@ class _SignUpWidgetState extends State<SignUpWidget> {
           ),
         ),
 
+        // Governorates
+        Consumer<AreaProvider>(
+          builder: (context, areaProvider, _) {
+            final enabled = areaProvider.governorates.isNotEmpty;
+
+            return Container(
+              margin: const EdgeInsets.only(
+                left: Dimensions.MARGIN_SIZE_DEFAULT,
+                right: Dimensions.MARGIN_SIZE_DEFAULT,
+                top: Dimensions.MARGIN_SIZE_SMALL,
+              ),
+              decoration: BoxDecoration(
+                color: Theme.of(context).highlightColor,
+                borderRadius: BorderRadius.circular(6),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.2),
+                    spreadRadius: 1,
+                    blurRadius: 7,
+                    offset: Offset(0, 1),
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.symmetric(
+                horizontal: Dimensions.PADDING_SIZE_DEFAULT,
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.account_box,
+                    // color: kMainColor,
+                    // size: AppSize.s25,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: DropdownButton<GovernorateModel>(
+                      hint: Text('main_area'.tr(context)),
+                      value: areaProvider.selectedGovernorate,
+                      items: areaProvider.governorates.map((gov) {
+                        return DropdownMenuItem(
+                          value: gov,
+                          child: Text(gov.title),
+                        );
+                      }).toList(),
+                      onChanged: enabled
+                          ? (gov) async {
+                              if (gov == null) ;
+                              areaProvider.selectGovernorate(gov!);
+                            }
+                          : null,
+                      isExpanded: true,
+                      selectedItemBuilder: (context) {
+                        return areaProvider.governorates.map<Widget>((item) {
+                          // This is the widget that will be shown when you select an item.
+                          // Here custom text style, alignment and layout size can be applied
+                          // to selected item string.
+                          return Container(
+                            alignment: AlignmentDirectional.centerStart,
+                            // constraints: const BoxConstraints(maxWidth: 100),
+                            child: Text(
+                              item.title,
+                              style: Theme.of(context).textTheme.bodyLarge,
+                              maxLines: 2,
+                            ),
+                          );
+                        }).toList();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+
+        // Area
+        Consumer<AreaProvider>(
+          builder: (context, areaProvider, _) {
+            final enabled = areaProvider.selectedGovernorate != null && areaProvider.areas.isNotEmpty;
+
+            return Container(
+              margin: const EdgeInsets.only(
+                left: Dimensions.MARGIN_SIZE_DEFAULT,
+                right: Dimensions.MARGIN_SIZE_DEFAULT,
+                top: Dimensions.MARGIN_SIZE_SMALL,
+              ),
+              decoration: BoxDecoration(
+                color: Theme.of(context).highlightColor,
+                borderRadius: BorderRadius.circular(6),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.2),
+                    spreadRadius: 1,
+                    blurRadius: 7,
+                    offset: Offset(0, 1),
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.symmetric(
+                horizontal: Dimensions.PADDING_SIZE_DEFAULT,
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.account_box,
+                    // color: kMainColor,
+                    // size: AppSize.s25,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: DropdownButton<AreaModel>(
+                      hint: Text('sub_area'.tr(context)),
+                      value: areaProvider.selectedArea,
+                      items: areaProvider.getAreasInSelectedGov.map((area) {
+                        return DropdownMenuItem(
+                          value: area,
+                          child: Text(area.title),
+                        );
+                      }).toList(),
+                      onChanged: enabled
+                          ? (area) async {
+                              if (area == null) ;
+                              areaProvider.selectArea(area!);
+                            }
+                          : null,
+                      isExpanded: true,
+                      selectedItemBuilder: (context) {
+                        return areaProvider.getAreasInSelectedGov.map<Widget>((item) {
+                          // This is the widget that will be shown when you select an item.
+                          // Here custom text style, alignment and layout size can be applied
+                          // to selected item string.
+                          return Container(
+                            alignment: AlignmentDirectional.centerStart,
+                            // constraints: const BoxConstraints(maxWidth: 100),
+                            child: Text(
+                              item.title,
+                              style: Theme.of(context).textTheme.bodyLarge,
+                              maxLines: 1,
+                            ),
+                          );
+                        }).toList();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+
         // for register button
         Container(
           margin: const EdgeInsets.only(left: 20, right: 20, bottom: 20, top: 40),
@@ -194,6 +350,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
       String address = _addressController.text.trim();
       String password = _passwordController.text.trim();
 
+      // todo:
       if (fullName.isEmpty) {
         showCustomSnackBar(getTranslated('first_name_field_is_required', context), context);
       } else if (clientName.isEmpty) {
