@@ -45,7 +45,9 @@ class _AuthScreenState extends State<AuthScreen> {
                   HSpacer(20),
 
                   // for logo with text
-                  Image.asset(Images.logo, height: 150, width: 200),
+                  Image.asset(Images.logo, height: 110),
+
+                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
                   // for decision making section like signin or register section
                   Padding(

@@ -51,8 +51,7 @@ class AppConstants {
 
   static const String PAYMOB_AUTH_REQUEST_URI = '/auth/tokens'; // 1st step
   static const String PAYMOB_MAKE_ORDER_URI = '/ecommerce/orders'; // 2nd step
-  static const String PAYMOB_GET_PAYMENT_TOKEN_URI =
-      '/acceptance/payment_keys'; // 3rd step
+  static const String PAYMOB_GET_PAYMENT_TOKEN_URI = '/acceptance/payment_keys'; // 3rd step
 
   // sharePreference
   static const String COUNTRY_CODE = 'country_code';
@@ -75,15 +74,7 @@ class AppConstants {
 
   // ALL LANGUAGE
   static List<LanguageModel> languages = [
-    LanguageModel(
-        imageUrl: '',
-        languageName: 'English',
-        countryCode: 'US',
-        languageCode: 'en'),
-    LanguageModel(
-        imageUrl: '',
-        languageName: 'Arabic',
-        countryCode: 'SA',
-        languageCode: 'ar'),
+    LanguageModel(imageUrl: '', languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),
+    LanguageModel(imageUrl: '', languageName: 'English', countryCode: 'US', languageCode: 'en'),
   ];
 }

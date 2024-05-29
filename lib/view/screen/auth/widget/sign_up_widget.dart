@@ -246,7 +246,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
         // ),
         TitleButton(
           image: Images.about,
-          title: getTranslated('Privacy Policy', context),
+          title: getTranslated('privacy_policy', context),
           onTap: () {
             Navigator.push(
                 context,
@@ -275,9 +275,9 @@ class _SignUpWidgetState extends State<SignUpWidget> {
       final area = Provider.of<AreaProvider>(context, listen: false).selectedArea;
 
       if (fullName.isEmpty) {
-        showCustomSnackBar(getTranslated('first_name_field_is_required', context), context);
+        showCustomSnackBar(getTranslated('NAME_FIELD_MUST_BE_REQUIRED', context), context);
       } else if (clientName.isEmpty) {
-        showCustomSnackBar(getTranslated('last_name_field_is_required', context), context);
+        showCustomSnackBar(getTranslated('username_field_is_required', context), context);
       } else if (email.isEmpty) {
         showCustomSnackBar(getTranslated('EMAIL_MUST_BE_REQUIRED', context), context);
       } else if (EmailChecker.isNotValid(email)) {

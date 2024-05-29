@@ -297,7 +297,7 @@
   "shipping_address": "Shipping address",
   "not_logged_in": "You are not logged in",
   "first_name_field_is_required": "First name field is required",
-  "last_name_field_is_required": "Last name field is required",
+  "username_field_is_required": "Username field is required",
   "enter_valid_email_address": "Enter valid email address",
   "no_review": "No Review",
   "new_password": "New Password",

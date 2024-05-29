@@ -71,9 +71,8 @@ class _SplashScreenState extends State<SplashScreen> {
                   return child!;
                 },
                 child: Center(
-                  child: Container(
-                    width: width(context) * 0.7,
-                    height: height(context) * 0.4,
+                  child: SizedBox(
+                    width: 120,
                     child: Image.asset(
                       Images.logo,
                       fit: BoxFit.contain,

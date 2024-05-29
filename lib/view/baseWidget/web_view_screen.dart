@@ -2,13 +2,11 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_webview_pro/webview_flutter.dart';
 import 'package:newcairo/helper/logout.dart';
-import 'package:newcairo/helper/navigation/push_and_finish.dart';
 import 'package:newcairo/helper/url_helper.dart';
+import 'package:newcairo/localization/language_constrants.dart';
 import 'package:url_launcher/url_launcher_string.dart';
-import '../screen/auth/auth_screen.dart';
 
 class WebViewScreen extends StatefulWidget {
   const WebViewScreen({
@@ -44,19 +42,19 @@ class _WebViewScreenState extends State<WebViewScreen> {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text('Do you want to exit?'),
+          title: Text(getTranslated('exit',context)),
           actions: <Widget>[
             ElevatedButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: Text('Stay'),
+              child: Text('back'.tr(context)),
             ),
             ElevatedButton(
               onPressed: () {
                 exit(0);
               },
-              child: Text('Exit'),
+              child: Text('exit1'.tr(context)),
             ),
           ],
         ),

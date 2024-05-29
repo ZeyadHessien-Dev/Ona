@@ -120,10 +120,11 @@ class _SignInWidgetState extends State<SignInWidget> {
           // for signIn button
           Container(
             margin: const EdgeInsets.only(
-                left: Dimensions.MARGIN_SIZE_LARGE,
-                right: Dimensions.MARGIN_SIZE_LARGE,
-                bottom: Dimensions.MARGIN_SIZE_LARGE,
-                top: Dimensions.MARGIN_SIZE_DEFAULT),
+              left: Dimensions.MARGIN_SIZE_LARGE,
+              right: Dimensions.MARGIN_SIZE_LARGE,
+              bottom: Dimensions.MARGIN_SIZE_LARGE,
+              top: Dimensions.MARGIN_SIZE_DEFAULT,
+            ),
             child: Provider.of<AuthProvider>(context).isLoading
                 ? Center(
                     child: CircularProgressIndicator(
@@ -146,6 +147,7 @@ class _SignInWidgetState extends State<SignInWidget> {
               },
               child: Text(
                 getTranslated('CONTINUE_AS_GUEST', context),
+                style: cairoSemiBold,
               ),
             ),
           SizedBox(height: 24),
@@ -157,7 +159,7 @@ class _SignInWidgetState extends State<SignInWidget> {
           // ),
           TitleButton(
             image: Images.about,
-            title: getTranslated('Privacy Policy', context),
+            title: getTranslated('privacy_policy', context),
             onTap: () {
               Navigator.push(
                   context,
