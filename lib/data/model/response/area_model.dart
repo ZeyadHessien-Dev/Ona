@@ -1,8 +1,11 @@
-class AreaModel {
+import 'package:equatable/equatable.dart';
+
+class AreaModel extends Equatable {
   final String id;
   final String? governorateId;
   final String title;
   final String? titleEn;
+
   // final String description;
   // final String descriptionEn;
 
@@ -21,4 +24,7 @@ class AreaModel {
       titleEn: json['titleEN'],
     );
   }
+
+  @override
+  List<Object?> get props => [id, governorateId, title, titleEn];
 }

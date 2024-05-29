@@ -321,5 +321,7 @@
   "description": "وصف",
   "privacy_policy": "سياسة الخصوصية",
   "main_area": "المنطقة الرئيسية",
-  "sub_area": "المنطقة الفرعية"
+  "sub_area": "المنطقة الفرعية",
+  "main_area_required": "المنطقة الرئيسية مطلوبة",
+  "sub_area_required": "المنطقة الفرعية مطلوبة"
 }

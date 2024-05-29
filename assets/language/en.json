@@ -324,5 +324,7 @@
   "description": "Description",
   "privacy_policy": "Privacy policy",
   "main_area": "Main area",
-  "sub_area": "Sub-area"
+  "sub_area": "Sub-area",
+  "main_area_required": "Main area is required",
+  "sub_area_required": "Sub-area is required"
 }

@@ -42,6 +42,11 @@ class AreaProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void clearSelection() async {
+    _selectedArea = null;
+    _selectedGovernorate = null;
+  }
+
   Future<void> getGovernorates() async {
     _isLoading = true;
     notifyListeners();

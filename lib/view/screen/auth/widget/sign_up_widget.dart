@@ -349,8 +349,9 @@ class _SignUpWidgetState extends State<SignUpWidget> {
       String mobile = _mobileController.text.trim();
       String address = _addressController.text.trim();
       String password = _passwordController.text.trim();
+      final governorate = Provider.of<AreaProvider>(context, listen: false).selectedGovernorate;
+      final area = Provider.of<AreaProvider>(context, listen: false).selectedArea;
 
-      // todo:
       if (fullName.isEmpty) {
         showCustomSnackBar(getTranslated('first_name_field_is_required', context), context);
       } else if (clientName.isEmpty) {
@@ -365,6 +366,10 @@ class _SignUpWidgetState extends State<SignUpWidget> {
         showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
       } else if (password.isEmpty) {
         showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
+      } else if (area == null) {
+        showCustomSnackBar(getTranslated('main_area_required', context), context);
+      } else if (governorate == null) {
+        showCustomSnackBar(getTranslated('sub_area_required', context), context);
       } else {
         Provider.of<AuthProvider>(context, listen: false).getToken();
         register.fullName = _fullNameController.text.trim();
@@ -374,6 +379,8 @@ class _SignUpWidgetState extends State<SignUpWidget> {
         register.address = _addressController.text.trim();
         register.tokenId = Provider.of<AuthProvider>(context, listen: false).token;
         register.password = _passwordController.text.trim();
+        register.governorateId = governorate.id;
+        register.areaId = area.id;
         await Provider.of<AuthProvider>(context, listen: false).registration(register, routeLogin);
       }
     } else {
@@ -387,6 +394,9 @@ class _SignUpWidgetState extends State<SignUpWidget> {
       loginBody.email = email;
       loginBody.password = password;
       loginBody.token = Provider.of<AuthProvider>(context, listen: false).token;
+      // todo: clear register data
+      Provider.of<AreaProvider>(context, listen: false).clearSelection();
+
       await Provider.of<AuthProvider>(context, listen: false).login(loginBody, route);
     } else {
       // showCustomSnackBar(errorMessage,context);

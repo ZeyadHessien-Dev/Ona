@@ -7,7 +7,7 @@ void showCustomSnackBar(String message, BuildContext context, {bool isError = tr
   ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
           duration: Duration(seconds: 2),
-          dismissDirection: DismissDirection.up,
+          dismissDirection: DismissDirection.down,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
