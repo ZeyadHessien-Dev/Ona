@@ -10,33 +10,34 @@ import '../../../baseWidget/product_shimmer.dart';
 import '../../../baseWidget/product_widget.dart';
 
 class ViewCategoryProduct extends StatelessWidget {
-  const ViewCategoryProduct({Key? key, required this.category})
-      : super(key: key);
+  const ViewCategoryProduct({Key? key, required this.category}) : super(key: key);
   final String category;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Row(children: [
-          InkWell(
-            child: Icon(Icons.arrow_back_ios,
-                color: Theme.of(context).textTheme.bodyLarge!.color, size: 20),
-            onTap: () {
-              Navigator.pop(context);
-            },
+        title: Text(
+          getTranslated(category, context),
+          style: cairoRegular.copyWith(
+            fontSize: 20,
+            color: Theme.of(context).textTheme.bodyLarge!.color,
           ),
-          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-          Text(getTranslated(category, context),
-              style: cairoRegular.copyWith(
-                  fontSize: 20,
-                  color: Theme.of(context).textTheme.bodyLarge!.color)),
-        ]),
+        ),
+        centerTitle: false,
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back_ios_new,
+            color: Theme.of(context).textTheme.bodyLarge!.color,
+            size: 25,
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
         automaticallyImplyLeading: false,
         elevation: 0,
-        backgroundColor: Provider.of<ThemeProvider>(context).darkTheme
-            ? Colors.black
-            : Colors.white.withOpacity(0.5),
+        backgroundColor: Provider.of<ThemeProvider>(context).darkTheme ? Colors.black : Colors.white.withOpacity(0.5),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 12),
@@ -52,19 +53,14 @@ class ViewCategoryProduct extends StatelessWidget {
                           crossAxisCount: 2,
                           itemCount: productProvider.allProduct.length,
                           shrinkWrap: true,
-                          staggeredTileBuilder: (int index) =>
-                              const StaggeredTile.fit(1),
+                          staggeredTileBuilder: (int index) => const StaggeredTile.fit(1),
                           itemBuilder: (BuildContext context, int index) {
-                            return ProductWidget(
-                                product: productProvider.allProduct[index]);
+                            return ProductWidget(product: productProvider.allProduct[index]);
                           },
                         )
                       : Center(
                           child: ProductShimmer(
-                              isHomePage: false,
-                              isEnabled: Provider.of<ProductProvider>(context)
-                                  .categoryProductList
-                                  .isEmpty));
+                              isHomePage: false, isEnabled: Provider.of<ProductProvider>(context).categoryProductList.isEmpty));
                 },
               )),
         ),

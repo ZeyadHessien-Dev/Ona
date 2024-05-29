@@ -92,7 +92,7 @@ class ProductWidget extends StatelessWidget {
                     SizedBox(
                       width: 100,
                       child: Text(
-                        "${product.price} ${getTranslated('currency', context)}",
+                        "${product.price ?? '15'} ${getTranslated('currency', context)}",
                         style: cairoBold.copyWith(
                             color: ColorResources.getPrimary(context)),
                       ),

@@ -12,16 +12,17 @@ class CustomExpandedAppBar extends StatelessWidget {
   final Widget child;
   final Widget? bottomChild;
   final bool isGuestCheck;
-  CustomExpandedAppBar(
-      {required this.title,
-      required this.child,
-      this.bottomChild,
-      this.isGuestCheck = false});
+
+  CustomExpandedAppBar({
+    required this.title,
+    required this.child,
+    this.bottomChild,
+    this.isGuestCheck = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    bool isGuestMode =
-        !Provider.of<AuthProvider>(context, listen: false).isLoggedIn();
+    bool isGuestMode = !Provider.of<AuthProvider>(context, listen: false).isLoggedIn();
     return Scaffold(
       floatingActionButton: isGuestCheck
           ? isGuestMode
@@ -43,14 +44,17 @@ class CustomExpandedAppBar extends StatelessWidget {
           right: Dimensions.PADDING_SIZE_SMALL,
           child: Row(children: [
             CupertinoNavigationBarBackButton(
-                color: Colors.black,
-                onPressed: () {
-                  Navigator.pop(context);
-                }),
-            Text(title,
-                style: cairoRegular.copyWith(fontSize: 20, color: Colors.black),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis),
+              color: Theme.of(context).textTheme.bodyLarge!.color,
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+            Text(
+              title,
+              style: cairoRegular.copyWith(fontSize: 20, color: ColorResources.getTextTitle(context)),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ]),
         ),
 
@@ -58,8 +62,7 @@ class CustomExpandedAppBar extends StatelessWidget {
           margin: EdgeInsets.only(top: 95),
           decoration: BoxDecoration(
             color: ColorResources.getHomeBg(context),
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+            borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
           ),
           child: isGuestCheck
               ? isGuestMode

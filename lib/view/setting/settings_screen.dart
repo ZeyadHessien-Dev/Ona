@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:newcairo/view/baseWidget/dialog/delete_account_confirmation_dialog.dart';
 import 'package:newcairo/view/baseWidget/web_view_screen.dart';
@@ -55,16 +54,15 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
             // Account deletion request
-              ListTile(
-                leading: Icon(Icons.delete_outline, color: ColorResources.getPrimary(context), size: 25),
-                title: Text(getTranslated('account_deletion_request', context),
-                    style: cairoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),
-                onTap: () => showAnimatedDialog(
-                    context, DeleteAccountConfirmationDialog(), isFlip: true),
-              ),
+            ListTile(
+              leading: Icon(Icons.delete_outline, color: ColorResources.getPrimary(context), size: 25),
+              title: Text(getTranslated('account_deletion_request', context),
+                  style: cairoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),
+              onTap: () => showAnimatedDialog(context, DeleteAccountConfirmationDialog(), isFlip: true),
+            ),
             Spacer(),
             Container(
-              width: 160,
+              width: 200,
               height: 60,
               decoration: BoxDecoration(
                 color: Colors.red,
@@ -73,8 +71,18 @@ class SettingsScreen extends StatelessWidget {
               child: Center(
                 child: ListTile(
                   leading: Icon(Icons.exit_to_app, color: ColorResources.getPrimary(context), size: 25),
-                  title: Text(getTranslated('sign_out', context), style: cairoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),
-                  onTap: () => showAnimatedDialog(context, SignOutConfirmationDialog(), isFlip: true),
+                  title: Text(
+                    getTranslated('sign_out', context),
+                    textAlign: TextAlign.center,
+                    style: cairoBold.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                    ),
+                  ),
+                  onTap: () => showAnimatedDialog(
+                    context,
+                    SignOutConfirmationDialog(),
+                    isFlip: true,
+                  ),
                 ),
               ),
             ),

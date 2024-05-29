@@ -54,22 +54,22 @@ class HomeView extends StatelessWidget {
                     );
                   },
                 ),
-                CustomCategoryItem(
-                  imageUrl: Images.shipingIcon,
-                  name: 'بيع و أشتري',
-                  onTap: () {
-                    Provider.of<ProductProvider>(context, listen: false)
-                        .getFilterProductList(context, category: 'product');
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const ViewCategoryProduct(
-                          category: 'بيع و أشتري',
-                        ),
-                      ),
-                    );
-                  },
-                ),
+                // CustomCategoryItem(
+                //   imageUrl: Images.shipingIcon,
+                //   name: 'بيع و أشتري',
+                //   onTap: () {
+                //     Provider.of<ProductProvider>(context, listen: false)
+                //         .getFilterProductList(context, category: 'product');
+                //     Navigator.push(
+                //       context,
+                //       MaterialPageRoute(
+                //         builder: (_) => const ViewCategoryProduct(
+                //           category: 'بيع و أشتري',
+                //         ),
+                //       ),
+                //     );
+                //   },
+                // ),
                 CustomCategoryItem(
                   imageUrl: Images.specialOfferIcon,
                   name: 'عروض',
@@ -123,12 +123,12 @@ class HomeView extends StatelessWidget {
                   name: 'أطلب',
                   onTap: () {
                     Provider.of<ProductProvider>(context, listen: false)
-                        .getFilterProductList(context, category: 'Otlop');
+                        .getFilterProductList(context, category: 'offer');
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (_) => const ViewCategoryProduct(
-                          category: 'أطلب',
+                          category: 'عروض',
                         ),
                       ),
                     );
