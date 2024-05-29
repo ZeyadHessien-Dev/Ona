@@ -59,6 +59,10 @@ class UrlChecker {
 
 class UrlHandler {
   static String whatsApp(String url) {
+    if (url.contains('wa.me')) {
+      return url;
+    }
+
     String phone = '';
     String text = '';
 
@@ -76,6 +80,8 @@ class UrlHandler {
         text = slink.replaceFirst('text=', '');
       }
     });
+
+    phone = phone.replaceAll('+', '').replaceAll(' ', '');
 
     print('-----------------------------------------');
     print('WhatsApp text: "$text"');

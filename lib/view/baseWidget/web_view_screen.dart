@@ -35,34 +35,33 @@ class _WebViewScreenState extends State<WebViewScreen> {
     if (Platform.isAndroid) WebView.platform = SurfaceAndroidWebView();
   }
 
-  Future<bool> goBack(BuildContext context) async {
+  Future<void> goBack(BuildContext context) async {
     if (await controllerGlobal.canGoBack()) {
       controllerGlobal.goBack();
-      return Future.value(false);
-    } else if (!widget.showAppBar) {
+      debugPrint('>>> goBack webView');
+    // } else if (!widget.showAppBar) {
+    } else {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text('Do you want to exit'),
+          title: Text('Do you want to exit?'),
           actions: <Widget>[
             ElevatedButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: Text('No'),
+              child: Text('Stay'),
             ),
             ElevatedButton(
               onPressed: () {
-                SystemNavigator.pop();
+                exit(0);
               },
-              child: Text('Yes'),
+              child: Text('Exit'),
             ),
           ],
         ),
       );
-      return Future.value(true);
-    } else {
-      return Future.value(true);
+    debugPrint('>>> back form the application in goBack');
     }
   }
 
@@ -89,10 +88,11 @@ class _WebViewScreenState extends State<WebViewScreen> {
       onRefresh: _reloadScreen,
       child: PopScope(
         canPop: false,
-        onPopInvoked: (didPop) async {
+        onPopInvoked: (didPop) {
+          debugPrint('>>> didPop: $didPop');
           if (didPop) return;
 
-          await goBack(context);
+          goBack(context);
         },
         child: Scaffold(
           appBar: widget.showAppBar ? AppBar() : null,
@@ -124,15 +124,14 @@ class _WebViewScreenState extends State<WebViewScreen> {
                             logout();
                             return NavigationDecision.prevent;
                           } else if (UrlChecker.isWhatsApp(navigation.url)) {
-                            launchUrlString(UrlHandler.whatsApp(navigation.url));
+                            final url = UrlHandler.whatsApp(navigation.url);
+                            debugPrint('open whatsApp: "$url"');
+                            launchUrlString(url);
                             return NavigationDecision.prevent;
                           } else if (UrlChecker.isTelephone(navigation.url)) {
-                            // todo: handle issue cannot open on iOS
                             launchUrlString(UrlHandler.telephone(navigation.url));
                             return NavigationDecision.prevent;
                           } else if (UrlChecker.isOtherDirectAppLink(navigation.url)) {
-                            // todo: http://maps.apple.com/?ll=50.894967,4.341626
-                            // todo: handle issue cannot open on iOS | Google maps
                             launchUrlString(
                               navigation.url,
                               mode: LaunchMode.externalNonBrowserApplication,
