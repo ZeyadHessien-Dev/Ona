@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -50,19 +47,30 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC_4cOq_sWDAtnHmaN_sWtswrkvfIYYzsA',
-    appId: '1:31714300868:android:f8ffd6ad2fa4ce4dd98a91',
-    messagingSenderId: '31714300868',
-    projectId: 'new-cairo-7ab49',
-    storageBucket: 'new-cairo-7ab49.appspot.com',
+    apiKey: 'AIzaSyDTz3iXT_5ndClqCensOTKFAQ0MLL1BCBk',
+    appId: '1:412334141045:android:d6220d5641b9b3694d123c',
+    messagingSenderId: '412334141045',
+    projectId: 'ona-united-app',
+    storageBucket: 'ona-united-app.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyARvz9TPnCd02qYHJPumeZxqSf3iZgSt6w',
-    appId: '1:31714300868:ios:e011d5e1a55c3fddd98a91',
-    messagingSenderId: '31714300868',
-    projectId: 'new-cairo-7ab49',
-    storageBucket: 'new-cairo-7ab49.appspot.com',
-    iosBundleId: 'com.elbascet.newcairo',
+    apiKey: 'AIzaSyB4DA8g8YDTgdlEmKb4GSQvftFMi53SWE8',
+    appId: '1:412334141045:ios:6fe75630ce3e674b4d123c',
+    messagingSenderId: '412334141045',
+    projectId: 'ona-united-app',
+    storageBucket: 'ona-united-app.firebasestorage.app',
+    iosBundleId: 'com.ona.united',
   );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyAdH6ePnPWi8yinZCeMFurM50K-6x98EEk',
+    appId: '1:412334141045:web:a902432d64272c5e4d123c',
+    messagingSenderId: '412334141045',
+    projectId: 'ona-united-app',
+    authDomain: 'ona-united-app.firebaseapp.com',
+    storageBucket: 'ona-united-app.firebasestorage.app',
+    measurementId: 'G-V86Z68NBQX',
+  );
+
 }

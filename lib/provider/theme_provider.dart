@@ -8,7 +8,7 @@ class ThemeProvider with ChangeNotifier {
     _loadCurrentTheme();
   }
 
-  bool _darkTheme = false;
+  bool _darkTheme = true;
   bool get darkTheme => _darkTheme;
 
   void toggleTheme() {
@@ -18,7 +18,7 @@ class ThemeProvider with ChangeNotifier {
   }
 
   void _loadCurrentTheme() async {
-    _darkTheme = sharedPreferences.getBool(AppConstants.THEME) ?? false;
+    _darkTheme = sharedPreferences.getBool(AppConstants.THEME) ?? true;
     notifyListeners();
   }
 }

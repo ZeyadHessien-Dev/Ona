@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:newcairo/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,6 +29,18 @@ class LocalizationProvider extends ChangeNotifier {
     _isLtr = _locale?.languageCode != 'ar';
   }
 
+  // Future<void> setLanguage(Locale locale) async {
+  //   _locale = locale;
+  //   _setIsLtr();
+  //   for (int index = 0; index < AppConstants.languages.length; index++) {
+  //     if (AppConstants.languages[index].languageCode == locale.languageCode) {
+  //       _languageIndex = index;
+  //       break;
+  //     }
+  //   }
+  //   _saveLanguage(_locale);
+  //   notifyListeners();
+  // }
   Future<void> setLanguage(Locale locale) async {
     _locale = locale;
     _setIsLtr();
@@ -36,25 +50,55 @@ class LocalizationProvider extends ChangeNotifier {
         break;
       }
     }
-    _saveLanguage(_locale);
+    await _saveLanguage(_locale!);
     notifyListeners();
   }
 
-  _loadCurrentLanguage() async {
-    _locale = Locale(sharedPreferences.getString(AppConstants.LANGUAGE_CODE) ?? AppConstants.languages[0].languageCode,
-        sharedPreferences.getString(AppConstants.COUNTRY_CODE) ?? AppConstants.languages[0].countryCode);
+  // _loadCurrentLanguage() async {
+  //   _locale = Locale(sharedPreferences.getString(AppConstants.LANGUAGE_CODE) ?? AppConstants.languages[0].languageCode,
+  //       sharedPreferences.getString(AppConstants.COUNTRY_CODE) ?? AppConstants.languages[0].countryCode);
+  //   _setIsLtr();
+  //   for (int index = 0; index < AppConstants.languages.length; index++) {
+  //     if (AppConstants.languages[index].languageCode == locale!.languageCode) {
+  //       _languageIndex = index;
+  //       break;
+  //     }
+  //   }
+  //   notifyListeners();
+  // }
+  Future<void> _loadCurrentLanguage() async {
+    String? languageCode =
+    sharedPreferences.getString(AppConstants.LANGUAGE_CODE);
+    String? countryCode =
+    sharedPreferences.getString(AppConstants.COUNTRY_CODE);
+    if (languageCode != null && countryCode != null) {
+      _locale = Locale(languageCode, countryCode);
+    } else {
+      _locale = const Locale('en', 'US');
+      if (Platform.localeName.startsWith('ar')) {
+        _locale = const Locale('ar', 'EG');
+      }
+    }
+
     _setIsLtr();
+
     for (int index = 0; index < AppConstants.languages.length; index++) {
-      if (AppConstants.languages[index].languageCode == locale!.languageCode) {
+      if (AppConstants.languages[index].languageCode == _locale!.languageCode) {
         _languageIndex = index;
         break;
       }
     }
+
     notifyListeners();
   }
 
-  _saveLanguage(Locale? locale) async {
-    sharedPreferences.setString(AppConstants.LANGUAGE_CODE, locale!.languageCode);
-    sharedPreferences.setString(AppConstants.COUNTRY_CODE, locale.countryCode!);
+  // _saveLanguage(Locale? locale) async {
+  //   sharedPreferences.setString(AppConstants.LANGUAGE_CODE, locale!.languageCode);
+  //   sharedPreferences.setString(AppConstants.COUNTRY_CODE, locale.countryCode!);
+  // }
+  Future<void> _saveLanguage(Locale locale) async {
+    await sharedPreferences.setString(AppConstants.LANGUAGE_CODE, locale.languageCode);
+    await sharedPreferences.setString(AppConstants.COUNTRY_CODE, locale.countryCode ?? '');
   }
+
 }

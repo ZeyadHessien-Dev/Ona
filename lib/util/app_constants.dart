@@ -1,15 +1,17 @@
 // ignore_for_file: constant_identifier_names
+import 'dart:ui';
+
 import '../data/model/response/language_model.dart';
 
 class AppConstants {
-  static const String APP_NAME = 'Newcairo'; // NAME APP
+  static const String APP_NAME = 'Ona'; // NAME APP
 
   // ALL URLs
   // static const String BASE_URL = 'https://www.gddeaf.net/App_api/';
-  static const String DOMAIN = 'https://www.elbascet.com/newcairo';
-  static const String BASE_URL = '$DOMAIN/App_api/';
+  static const String DOMAIN = 'https://www.ona-united.com';
+  static const String BASE_URL = '$DOMAIN/API/';
   static const String BASE_URL_IMAGE = "$DOMAIN/uploads/";
-  static const String WEBVIEW_WITH_TOKEN_URL = "$DOMAIN/Website/home";
+  static const String WEBVIEW_WITH_TOKEN_URL = "$DOMAIN/Mobile/home";
 
   static const String GET_PRODUCT_URL = 'get_product';
   static const String getAbout = 'about';
@@ -77,4 +79,9 @@ class AppConstants {
     LanguageModel(imageUrl: '', languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),
     LanguageModel(imageUrl: '', languageName: 'English', countryCode: 'US', languageCode: 'en'),
   ];
+  static List<Locale> languages2 = [
+    const Locale('en', 'US'),
+    const Locale('ar', 'EG'),
+  ];
+
 }

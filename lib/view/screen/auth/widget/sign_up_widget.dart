@@ -16,6 +16,7 @@ import 'package:newcairo/view/baseWidget/textfield/custom_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:newcairo/view/screen/home/home_screen.dart';
 import 'package:provider/provider.dart';
+import '../../../../activity_screen.dart';
 import '../../../../data/model/body/login_model.dart';
 import '../../../../helper/email_checker.dart';
 import '../../../../util/images.dart';
@@ -46,6 +47,8 @@ class _SignUpWidgetState extends State<SignUpWidget> {
   RegisterModel register = RegisterModel();
   LoginModel loginBody = LoginModel();
   bool isEmailVerified = false;
+  String? _selectedCategory;
+
 
   @override
   void initState() {
@@ -72,25 +75,25 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                   children: [
                     Expanded(
                         child: CustomTextField(
-                      hintText: getTranslated('FULL_NAME', context),
-                      focusNode: _fNameFocus,
-                      nextNode: _cNameFocus,
-                      capitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      textInputType: TextInputType.name,
-                      controller: _fullNameController,
-                    )),
+                          hintText: getTranslated('FULL_NAME', context),
+                          focusNode: _fNameFocus,
+                          nextNode: _cNameFocus,
+                          capitalization: TextCapitalization.words,
+                          textInputAction: TextInputAction.next,
+                          textInputType: TextInputType.name,
+                          controller: _fullNameController,
+                        )),
                     const SizedBox(width: 15),
                     Expanded(
                         child: CustomTextField(
-                      hintText: getTranslated('USER_NAME', context),
-                      focusNode: _cNameFocus,
-                      nextNode: _emailFocus,
-                      capitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      textInputType: TextInputType.name,
-                      controller: _clientNameController,
-                    )),
+                          hintText: getTranslated('USER_NAME', context),
+                          focusNode: _cNameFocus,
+                          nextNode: _emailFocus,
+                          capitalization: TextCapitalization.words,
+                          textInputAction: TextInputAction.next,
+                          textInputType: TextInputType.name,
+                          controller: _clientNameController,
+                        )),
                   ],
                 ),
               ),
@@ -151,88 +154,146 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                   controller: _passwordController,
                 ),
               ),
+
+              SizedBox(height: 10),
+
+              // for radio-box
+              Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: RadioListTile<String>(
+                          title: Text(getTranslated("Association & National teams", context), style: TextStyle(fontSize: 12)),
+                          value: getTranslated("Association & National teams", context),
+                          groupValue: _selectedCategory,
+                          onChanged: (value) {
+                            setState(() {
+                              _selectedCategory = value!;
+                            });
+                          },
+                          dense: true,
+                        ),
+                      ),
+                      Expanded(
+                        child: RadioListTile<String>(
+                          title: Text(getTranslated("Clubs", context), style: TextStyle(fontSize: 12)),
+                          value: getTranslated("Clubs", context),
+                          groupValue: _selectedCategory,
+                          onChanged: (value) {
+                            setState(() {
+                              _selectedCategory = value!;
+                            });
+                          },
+                          dense: true,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: RadioListTile<String>(
+                          title: Text(getTranslated("Players & individual", context), style: TextStyle(fontSize: 12)),
+                          value: getTranslated("Players & individual", context),
+                          groupValue: _selectedCategory,
+                          onChanged: (value) {
+                            setState(() {
+                              _selectedCategory = value!;
+                            });
+                          },
+                          dense: true,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              )
+
             ],
           ),
         ),
-
-        // Governorates
-        Consumer<AreaProvider>(
-          builder: (context, areaProvider, _) {
-            final enabled = areaProvider.governorates.isNotEmpty;
-
-            return Padding(
-              padding: const EdgeInsets.only(top: Dimensions.MARGIN_SIZE_SMALL),
-              child: CustomDropDownField<GovernorateModel>(
-                items: areaProvider.governorates,
-                title: 'main_area'.tr(context),
-                initSelection: areaProvider.selectedGovernorate,
-                isSelected: (item, selected) => item.id == selected?.id,
-                onItemSelected: (gov) {
-                  areaProvider.selectGovernorate(gov);
-                },
-                enabled: enabled,
-                selectedItemTitle: (item) => item.title,
-                onClear: areaProvider.selectedGovernorate != null
-                    ? () {
-                        areaProvider.clearSelection();
-                        FocusScope.of(context).unfocus();
-                      }
-                    : null,
-                hintText: 'main_area'.tr(context),
-                validator: (value) {
-                  if (value!.isEmpty || context.read<AreaProvider>().selectedGovernorate == null) {
-                    return 'main_area_required'.tr(context);
-                  }
-                  return null;
-                },
-              ),
-            );
-          },
-        ),
-
-        // Area
-        Consumer<AreaProvider>(
-          builder: (context, areaProvider, _) {
-            final enabled = areaProvider.selectedGovernorate != null && areaProvider.areas.isNotEmpty;
-
-            return CustomDropDownField<AreaModel>(
-              items: areaProvider.getAreasInSelectedGov,
-              title: 'sub_area'.tr(context),
-              initSelection: areaProvider.selectedArea,
-              isSelected: (item, selected) => item.id == selected?.id,
-              onItemSelected: (area) {
-                areaProvider.selectArea(area);
-              },
-              enabled: enabled,
-              selectedItemTitle: (item) => item.title,
-              onClear: areaProvider.selectedArea != null
-                  ? () {
-                      areaProvider.clearArea();
-                      FocusScope.of(context).unfocus();
-                    }
-                  : null,
-              hintText: 'sub_area'.tr(context),
-              validator: (value) {
-                if (value!.isEmpty || context.read<AreaProvider>().selectedGovernorate == null) {
-                  return 'sub_area_required'.tr(context);
-                }
-                return null;
-              },
-            );
-          },
-        ),
+        //
+        // // Governorates
+        // Consumer<AreaProvider>(
+        //   builder: (context, areaProvider, _) {
+        //     final enabled = areaProvider.governorates.isNotEmpty;
+        //
+        //     return Padding(
+        //       padding: const EdgeInsets.only(top: Dimensions.MARGIN_SIZE_SMALL),
+        //       child: CustomDropDownField<GovernorateModel>(
+        //         items: areaProvider.governorates,
+        //         title: 'main_area'.tr(context),
+        //         initSelection: areaProvider.selectedGovernorate,
+        //         isSelected: (item, selected) => item.id == selected?.id,
+        //         onItemSelected: (gov) {
+        //           areaProvider.selectGovernorate(gov);
+        //         },
+        //         enabled: enabled,
+        //         selectedItemTitle: (item) => item.title,
+        //         onClear: areaProvider.selectedGovernorate != null
+        //             ? () {
+        //                 areaProvider.clearSelection();
+        //                 FocusScope.of(context).unfocus();
+        //               }
+        //             : null,
+        //         hintText: 'main_area'.tr(context),
+        //         validator: (value) {
+        //           if (value!.isEmpty || context.read<AreaProvider>().selectedGovernorate == null) {
+        //             return 'main_area_required'.tr(context);
+        //           }
+        //           return null;
+        //         },
+        //       ),
+        //     );
+        //   },
+        // ),
+        //
+        // // Area
+        // Consumer<AreaProvider>(
+        //   builder: (context, areaProvider, _) {
+        //     final enabled = areaProvider.selectedGovernorate != null && areaProvider.areas.isNotEmpty;
+        //
+        //     return CustomDropDownField<AreaModel>(
+        //       items: areaProvider.getAreasInSelectedGov,
+        //       title: 'sub_area'.tr(context),
+        //       initSelection: areaProvider.selectedArea,
+        //       isSelected: (item, selected) => item.id == selected?.id,
+        //       onItemSelected: (area) {
+        //         areaProvider.selectArea(area);
+        //       },
+        //       enabled: enabled,
+        //       selectedItemTitle: (item) => item.title,
+        //       onClear: areaProvider.selectedArea != null
+        //           ? () {
+        //               areaProvider.clearArea();
+        //               FocusScope.of(context).unfocus();
+        //             }
+        //           : null,
+        //       hintText: 'sub_area'.tr(context),
+        //       validator: (value) {
+        //         if (value!.isEmpty || context.read<AreaProvider>().selectedGovernorate == null) {
+        //           return 'sub_area_required'.tr(context);
+        //         }
+        //         return null;
+        //       },
+        //     );
+        //   },
+        // ),
 
         // for register button
         Container(
           margin: const EdgeInsets.only(left: 20, right: 20, bottom: 20, top: 20),
           child: Provider.of<AuthProvider>(context).isLoading
               ? Center(
-                  child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Theme.of(context).primaryColor,
-                    ),
-                  ),
-                )
+            child: CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation<Color>(
+                Theme.of(context).primaryColor,
+              ),
+            ),
+          )
               : CustomButton(onTap: addUser, buttonText: getTranslated('SIGN_UP', context)),
         ),
         SizedBox(
@@ -261,6 +322,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
 
   addUser() async {
     FocusScope.of(context).unfocus();
+
     if (_formKey!.currentState!.validate()) {
       _formKey!.currentState!.save();
       isEmailVerified = true;
@@ -276,23 +338,42 @@ class _SignUpWidgetState extends State<SignUpWidget> {
 
       if (fullName.isEmpty) {
         showCustomSnackBar(getTranslated('NAME_FIELD_MUST_BE_REQUIRED', context), context);
-      } else if (clientName.isEmpty) {
+        return;
+      }
+      else if (clientName.isEmpty) {
         showCustomSnackBar(getTranslated('username_field_is_required', context), context);
-      } else if (email.isEmpty) {
+        return;
+      }
+      else if (email.isEmpty) {
         showCustomSnackBar(getTranslated('EMAIL_MUST_BE_REQUIRED', context), context);
-      } else if (EmailChecker.isNotValid(email)) {
+        return;
+      }
+      else if (EmailChecker.isNotValid(email)) {
         showCustomSnackBar(getTranslated('enter_valid_email_address', context), context);
-      } else if (mobile.isEmpty && Platform.isAndroid) {
+      }
+      else if (mobile.isEmpty && Platform.isAndroid) {
         showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
-      } else if (address.isEmpty) {
+        return;
+      }
+      else if (address.isEmpty) {
         showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
-      } else if (password.isEmpty) {
+        return;
+      }
+      else if (password.isEmpty) {
         showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
-      } else if (area == null) {
-        showCustomSnackBar(getTranslated('main_area_required', context), context);
-      } else if (governorate == null) {
-        showCustomSnackBar(getTranslated('sub_area_required', context), context);
-      } else {
+        return;
+      }
+      // else if (area == null) {
+      //   showCustomSnackBar(getTranslated('main_area_required', context), context);
+      // }
+      // else if (governorate == null) {
+      //   showCustomSnackBar(getTranslated('sub_area_required', context), context);
+      // }
+      if (_selectedCategory == null) {
+        showCustomSnackBar(getTranslated('select_category', context), context);
+        return;
+      }
+      else {
         Provider.of<AuthProvider>(context, listen: false).getToken();
         register.fullName = _fullNameController.text.trim();
         register.clientName = _clientNameController.text.trim();
@@ -301,8 +382,10 @@ class _SignUpWidgetState extends State<SignUpWidget> {
         register.address = _addressController.text.trim();
         register.tokenId = Provider.of<AuthProvider>(context, listen: false).token;
         register.password = _passwordController.text.trim();
-        register.governorateId = governorate.id;
-        register.areaId = area.id;
+        // register.governorateId = governorate?.id;
+        // register.areaId = area?.id;
+        register.selectedCountry = _selectedCategory;
+        debugPrint("register json ${register.toJson()}");
         await Provider.of<AuthProvider>(context, listen: false).registration(register, routeLogin);
       }
     } else {
@@ -344,7 +427,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
           ),
         );
       } else {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => HomeView()));
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => SportsHomePage()));
       }
     } else {
       showCustomSnackBar(errorMessage, context);

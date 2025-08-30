@@ -41,7 +41,7 @@
   "no_notification": "There are no notifications",
   "Password_character": "Password should be at least 6 character",
   "Change_something_update": "Change Something to update",
-  "user_name": "Enter the username",
+  "user_name": "Contact Person",
   "log_out": "Sign Out",
   "ok1": "OK",
   "pending_orders": "Pending",
@@ -81,7 +81,7 @@
   "date": "Date :  ",
   "TOTAL": "TOTAL ",
   "add_sale": "Add for Sale",
-  "add_Address": "add Address",
+  "add_Address": "Location",
   "code_lang": "EN",
   "no_product": "There are no products for this invoice",
   "Searching": "Searching",
@@ -118,8 +118,8 @@
   "OR": "Or",
   "CANCEL": "Cancel",
   "REMOVE": "Remove",
-  "ENTER_YOUR_EMAIL": "Enter your email",
-  "ENTER_MOBILE_NUMBER": "Enter mobile number",
+  "ENTER_YOUR_EMAIL": "Email Address",
+  "ENTER_MOBILE_NUMBER": "Contact Mobile",
   "ENTER_YOUR_PASSWORD": "Enter your password",
   "PASSWORD": "Password",
   "PHONE_NO": "Phone No",
@@ -159,7 +159,7 @@
   "CONTINUE_AS_GUEST": "Continue as Guest",
   "GUEST": "Guest mode",
   "FULL_NAME": "Full Name",
-  "USER_NAME": "User Name",
+  "USER_NAME": "Contact Name",
   "SKIP_FOR_NOW": "Skip for Now",
   "START": "Start",
   "UPDATE_ADDRESS": "Add Address",
@@ -327,5 +327,7 @@
   "sub_area": "Sub-area",
   "main_area_required": "Main area is required",
   "sub_area_required": "Sub-area is required",
-  "search_here": "Search here.."
+  "search_here": "Search here..",
+  "select_category": "You must choose type"
+
 }

@@ -5,6 +5,7 @@ ThemeData dark = ThemeData(
   fontFamily: 'TitilliumWeb',
   primaryColor: ColorResources.DEFAULT_COLOR,
   brightness: Brightness.dark,
+  scaffoldBackgroundColor: ColorResources.DEFAULT_COLOR,
   highlightColor: Color(0xFF252525),
   hintColor: Color(0xFFc7c7c7),
   pageTransitionsTheme: PageTransitionsTheme(builders: {

@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.elbascet.newcairo">
+    package="com.ona.united">
 
     <!-- Provide required visibility configuration for API level 30 and above -->
     <queries>
@@ -34,7 +34,7 @@
     </queries>
 
    <application
-        android:label="New Cairo"
+        android:label="Ona united"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher_foreground">
         

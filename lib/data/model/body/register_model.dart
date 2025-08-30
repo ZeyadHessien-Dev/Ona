@@ -8,8 +8,9 @@ class RegisterModel {
   String? mobile;
   String? address;
   String? tokenId;
-  String? governorateId;
-  String? areaId;
+  // String? governorateId;
+  // String? areaId;
+  String? selectedCountry;
 
 
   RegisterModel({
@@ -20,8 +21,9 @@ class RegisterModel {
     this.mobile,
     this.address,
     this.tokenId,
-    this.governorateId,
-    this.areaId,
+    // this.governorateId,
+    // this.areaId,
+    this.selectedCountry,
   });
 
   RegisterModel.fromJson(Map<String, dynamic> json) {
@@ -32,8 +34,9 @@ class RegisterModel {
     address = json['address'];
     tokenId = json['token_id'];
     password = json['password'];
-    governorateId = json['gov'];
-    areaId = json['area'];
+    // governorateId = json['gov'];
+    // areaId = json['area'];
+    selectedCountry = json['type'];
   }
 
   Map<String, dynamic> toJson() => {
@@ -44,8 +47,9 @@ class RegisterModel {
         'address': address,
         'token_id': tokenId,
         'password': password,
-        'gov': governorateId,
-        'area': areaId,
+        // 'gov': governorateId,
+        // 'area': areaId,
+        'type' : selectedCountry
       };
 
   FormData toJsonApi() {
@@ -57,8 +61,9 @@ class RegisterModel {
       'address': this.address,
       'token_id': this.tokenId,
       'password': this.password,
-      'gov': governorateId,
-      'area': areaId,
+      // 'gov': governorateId,
+      // 'area': areaId,
+      'type' : selectedCountry
     });
   }
 }

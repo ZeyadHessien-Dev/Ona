@@ -11,6 +11,7 @@ import 'package:newcairo/view/screen/home/home_screen.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../activity_screen.dart';
 import '../../../provider/splash_provider.dart';
 import '../../baseWidget/no_internet_screen.dart';
 import '../../baseWidget/web_view_screen.dart';
@@ -91,20 +92,28 @@ class _SplashScreenState extends State<SplashScreen> {
       Duration(seconds: 1),
       () async {
         debugPrint('> Route');
+        if (!mounted) return;
         if (Provider.of<AuthProvider>(context, listen: false).isLoggedIn()) {
           await Provider.of<AuthProvider>(context, listen: false).getUser();
           await Provider.of<AuthProvider>(context, listen: false).getToken();
           var token = Provider.of<AuthProvider>(context, listen: false).token;
           log('token: $token');
           final isShowWebView = Provider.of<AuthProvider>(context, listen: false).isShowWebView;
-          // if (navigateWebView && kReleaseMode) {
+
+          if (!mounted) return;
+
           if (isShowWebView) {
             final url = '${AppConstants.WEBVIEW_WITH_TOKEN_URL}/$token';
-            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WebViewScreen(url: url)));
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (context) => WebViewScreen(url: url)),
+            );
           } else {
-            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => HomeView()));
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (context) => SportsHomePage()),
+            );
           }
-        } else if (Provider.of<SplashProvider>(context, listen: false).showIntro()!) {
+        }
+        else if (Provider.of<SplashProvider>(context, listen: false).showIntro()!) {
           Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => AuthScreen()));
         } else {
           Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => AuthScreen()), (route) => false);

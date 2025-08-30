@@ -14,6 +14,7 @@ import 'package:newcairo/view/baseWidget/textfield/custom_password_textfield.dar
 import 'package:newcairo/view/baseWidget/textfield/custom_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../activity_screen.dart';
 import '../../../../util/images.dart';
 import '../../../baseWidget/show_custom_snakbar.dart';
 import '../../../baseWidget/web_view_screen.dart';
@@ -142,8 +143,9 @@ class _SignInWidgetState extends State<SignInWidget> {
           if (Provider.of<AuthProvider>(context, listen: false).isShowWebView)
             TextButton(
               onPressed: () {
-                final url = AppConstants.DOMAIN;
+                final url = "${AppConstants.DOMAIN}/Mobile/index";
                 Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WebViewScreen(url: url)));
+                // Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => SportsHomePage()));
               },
               child: Text(
                 getTranslated('CONTINUE_AS_GUEST', context),
@@ -164,7 +166,7 @@ class _SignInWidgetState extends State<SignInWidget> {
               Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => WebViewScreen(url: 'https://www.elbascet.com/newcairo/Website/policy'),
+                    builder: (context) => WebViewScreen(url: 'https://www.ona-united.com/Website/privacy'),
                   ));
             },
           ),
@@ -172,6 +174,29 @@ class _SignInWidgetState extends State<SignInWidget> {
       ),
     );
   }
+
+  // void loginUser() async {
+  //   if (_formKeyLogin!.currentState!.validate()) {
+  //     _formKeyLogin!.currentState!.save();
+  //     String email = _emailController!.text.trim();
+  //     String password = _passwordController!.text.trim();
+  //
+  //     if (email.isEmpty) {
+  //       showCustomSnackBar(getTranslated('EMAIL_MUST_BE_REQUIRED', context), context);
+  //     } else if (password.isEmpty) {
+  //       showCustomSnackBar(getTranslated('PASSWORD_MUST_BE_REQUIRED', context), context);
+  //     } else {
+  //       // await Provider.of<AuthProvider>(context,listen: false).getToken();
+  //       loginBody.email = email;
+  //       loginBody.password = password;
+  //       // String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+  //       // debugPrint("APNS Token: $apnsToken");
+  //       loginBody.token = await FirebaseMessaging.instance.getToken();
+  //
+  //       await Provider.of<AuthProvider>(context, listen: false).login(loginBody, route);
+  //     }
+  //   }
+  // }
 
   void loginUser() async {
     if (_formKeyLogin!.currentState!.validate()) {
@@ -184,10 +209,35 @@ class _SignInWidgetState extends State<SignInWidget> {
       } else if (password.isEmpty) {
         showCustomSnackBar(getTranslated('PASSWORD_MUST_BE_REQUIRED', context), context);
       } else {
-        // await Provider.of<AuthProvider>(context,listen: false).getToken();
         loginBody.email = email;
         loginBody.password = password;
-        loginBody.token = await FirebaseMessaging.instance.getToken();
+
+        String? fcmToken;
+
+        NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+
+        if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+          if (Theme.of(context).platform == TargetPlatform.iOS) {
+            String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+            if (apnsToken != null) {
+              fcmToken = await FirebaseMessaging.instance.getToken();
+            } else {
+              debugPrint("⚠️ APNs token not available yet");
+            }
+          } else {
+            fcmToken = await FirebaseMessaging.instance.getToken();
+          }
+        } else {
+          debugPrint("❌ User declined or has not accepted notification permissions");
+        }
+
+        loginBody.token = fcmToken;
+        debugPrint("loginBody.token: ${loginBody.token}");
+
         await Provider.of<AuthProvider>(context, listen: false).login(loginBody, route);
       }
     }
@@ -204,7 +254,7 @@ class _SignInWidgetState extends State<SignInWidget> {
           ),
         );
       } else {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => HomeView()));
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => SportsHomePage()));
       }
     } else {
       // showCustomSnackBar(errorMessage,context);

@@ -24,6 +24,26 @@ import 'notification/firebase_api.dart';
 import 'notification/my_notification.dart';
 import 'view/screen/splash/splash_screen.dart';
 
+Future<void> _initNotifications() async {
+  NotificationSettings settings =
+  await FirebaseMessaging.instance.requestPermission(
+    alert: true,
+    badge: true,
+    sound: true,
+  );
+
+  if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+    String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+    debugPrint("APNS Token: $apnsToken");
+    String? fcmToken = await FirebaseMessaging.instance.getToken();
+    debugPrint("FCM Token: $fcmToken");
+    await FirebaseMessaging.instance.subscribeToTopic("general");
+  } else {
+    debugPrint("User declined or has not accepted permission");
+  }
+}
+
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -38,8 +58,8 @@ Future<void> main() async {
   final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
   await MyNotification.initialize(flutterLocalNotificationsPlugin);
   FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
-  final token = await FirebaseMessaging.instance.getToken();
-  debugPrint('token: $token');
+  // final token = await FirebaseMessaging.instance.getToken();
+  _initNotifications();
 
   runApp(MultiProvider(
     providers: [
@@ -68,14 +88,43 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: Provider.of<ThemeProvider>(context).darkTheme ? dark : light,
       locale: Provider.of<LocalizationProvider>(context).locale,
+
       localizationsDelegates: [
         AppLocalization.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
-        FallbackLocalizationDelegate()
+        FallbackLocalizationDelegate(),
       ],
-      supportedLocales: locals,
+
+      supportedLocales: AppConstants.languages2,
+
+      localeResolutionCallback: (deviceLocale, supportedLocales) {
+        if (deviceLocale != null) {
+          for (var locale in supportedLocales) {
+            if (locale.languageCode == deviceLocale.languageCode) {
+              return locale;
+            }
+          }
+        }
+        return const Locale('en', 'US');
+      },
+
+      // supportedLocales: const [
+      //   Locale('en'), // English
+      //   Locale('ar'), // Arabic
+      // ],
+      // locale: const Locale('en'),
+      // localeResolutionCallback: (deviceLocale, supportedLocales) {
+      //   if (deviceLocale != null) {
+      //     for (var locale in supportedLocales) {
+      //       if (locale.languageCode == deviceLocale.languageCode) {
+      //         return locale;
+      //       }
+      //     }
+      //   }
+      //   return const Locale('en');
+      // },
       home: SplashScreen(),
     );
   }

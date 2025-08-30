@@ -60,17 +60,17 @@ class _AuthScreenState extends State<AuthScreen> {
                     child: Stack(
                       clipBehavior: Clip.none,
                       children: [
-                        Positioned(
-                          bottom: 0,
-                          right: Dimensions.MARGIN_SIZE_EXTRA_SMALL,
-                          left: 0,
-                          child: Container(
-                            width: MediaQuery.of(context).size.width,
-                            margin: EdgeInsets.only(right: Dimensions.FONT_SIZE_LARGE),
-                            height: 1,
-                            color: ColorResources.getGainsBoro(context),
-                          ),
-                        ),
+                        // Positioned(
+                        //   bottom: 0,
+                        //   right: Dimensions.MARGIN_SIZE_EXTRA_SMALL,
+                        //   left: 0,
+                        //   child: Container(
+                        //     width: MediaQuery.of(context).size.width,
+                        //     margin: EdgeInsets.only(right: Dimensions.FONT_SIZE_LARGE),
+                        //     height: 1,
+                        //     color: ColorResources.getGainsBoro(context),
+                        //   ),
+                        // ),
                         Consumer<AuthProvider>(
                           builder: (context, authProvider, child) => Row(
                             children: [
@@ -84,9 +84,9 @@ class _AuthScreenState extends State<AuthScreen> {
                                     ),
                                     Container(
                                       height: 1,
-                                      width: 60,
+                                      width: 100,
                                       margin: EdgeInsets.only(top: 8),
-                                      color: authProvider.selectedIndex == 0 ? Theme.of(context).primaryColor : Colors.transparent,
+                                      color: authProvider.selectedIndex == 0 ? Colors.white : Colors.transparent,
                                     ),
                                   ],
                                 ),
@@ -100,9 +100,9 @@ class _AuthScreenState extends State<AuthScreen> {
                                         style: authProvider.selectedIndex == 1 ? cairoSemiBold : cairoRegular),
                                     Container(
                                         height: 1,
-                                        width: 50,
+                                        width: 100,
                                         margin: EdgeInsets.only(top: 8),
-                                        color: authProvider.selectedIndex == 1 ? Theme.of(context).primaryColor : Colors.transparent),
+                                        color: authProvider.selectedIndex == 1 ? Colors.white : Colors.transparent),
                                   ],
                                 ),
                               ),

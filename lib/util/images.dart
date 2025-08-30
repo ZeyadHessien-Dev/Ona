@@ -1,7 +1,7 @@
 // ignore_for_file: constant_identifier_names
 
 class Images {
-  static const String logo = 'assets/images/logo.png';
+  static const String logo = 'assets/images/logo.jpg';
   static const String background = 'assets/images/background.png';
   static const String background_1 = 'assets/images/background_1.png';
   static const String background_auth = 'assets/images/background_auth.jpg';

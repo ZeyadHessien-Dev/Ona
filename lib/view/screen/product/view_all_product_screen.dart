@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../activity_screen.dart';
 import '../../../localization/language_constrants.dart';
 import '../../../provider/theme_provider.dart';
 import '../../../util/color_resources.dart';
@@ -41,11 +42,11 @@ class AllProductScreen extends StatelessWidget {
           onRefresh: () async {},
           child: CustomScrollView(
             controller: _scrollController,
-            slivers: const [
+            slivers: [
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                  child: HomeView(),
+                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  child: SportsHomePage(),
                 ),
               ),
             ],

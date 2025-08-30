@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "31714300868",
-    "project_id": "new-cairo-7ab49",
-    "storage_bucket": "new-cairo-7ab49.appspot.com"
+    "project_number": "412334141045",
+    "project_id": "ona-united-app",
+    "storage_bucket": "ona-united-app.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:31714300868:android:f8ffd6ad2fa4ce4dd98a91",
+        "mobilesdk_app_id": "1:412334141045:android:d6220d5641b9b3694d123c",
         "android_client_info": {
-          "package_name": "com.elbascet.newcairo"
+          "package_name": "com.ona.united"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC_4cOq_sWDAtnHmaN_sWtswrkvfIYYzsA"
+          "current_key": "AIzaSyDTz3iXT_5ndClqCensOTKFAQ0MLL1BCBk"
         }
       ],
       "services": {
