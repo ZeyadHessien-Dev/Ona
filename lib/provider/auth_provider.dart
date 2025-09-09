@@ -59,10 +59,11 @@ class AuthProvider with ChangeNotifier {
     if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
       value = apiResponse.response!.data?['fetched_about_data']?['landing_page'] == "5";
     }
-
-    if(kDebugMode) {
-      value = true;
-    };
+    debugPrint("Landing Page ${apiResponse.response!.data?['fetched_about_data']?['landing_page']}");
+    //
+    // if(kDebugMode) {
+    //   value = true;
+    // };
 
     _isShowWebView = value;
     _isFinishedShowWebView = true;

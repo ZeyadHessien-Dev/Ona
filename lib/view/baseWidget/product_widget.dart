@@ -57,7 +57,7 @@ class ProductWidget extends StatelessWidget {
                 fit: BoxFit.cover,
                 image: '${AppConstants.BASE_URL_IMAGE}${product.pavatar}',
                 imageErrorBuilder: (c, o, s) =>
-                    Image.asset(Images.placeholder, fit: BoxFit.cover),
+                    Image.asset(Images.logo, fit: BoxFit.cover),
               ),
             ),
 
@@ -92,9 +92,10 @@ class ProductWidget extends StatelessWidget {
                     SizedBox(
                       width: 100,
                       child: Text(
-                        "${product.price ?? '15'} ${getTranslated('currency', context)}",
-                        style: cairoBold.copyWith(
-                            color: ColorResources.getPrimary(context)),
+                        "${product.titleEn ?? ""}",
+                        style: cairoBold.copyWith(color: ColorResources.getPrimary(context)),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
                       ),
                     ),
                     const Expanded(child: SizedBox.shrink()),

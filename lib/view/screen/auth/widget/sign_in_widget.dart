@@ -152,6 +152,20 @@ class _SignInWidgetState extends State<SignInWidget> {
                 style: cairoSemiBold,
               ),
             ),
+
+          if (!Provider.of<AuthProvider>(context, listen: false).isShowWebView)
+            TextButton(
+              onPressed: () {
+                // final url = "${AppConstants.DOMAIN}/Mobile/index";
+                // Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WebViewScreen(url: url)));
+                isGuest = true;
+                Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => MainPage()));
+              },
+              child: Text(
+                getTranslated('CONTINUE_AS_GUEST', context),
+                style: cairoSemiBold,
+              ),
+            ),
           SizedBox(height: 24),
           // for change language
           // TitleButton(
@@ -253,10 +267,13 @@ class _SignInWidgetState extends State<SignInWidget> {
             ),
           ),
         );
-      } else {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => SportsHomePage()));
       }
-    } else {
+      else {
+        isGuest = false;
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => MainPage()));
+      }
+    }
+    else {
       // showCustomSnackBar(errorMessage,context);
       showAnimatedDialog(
         context,

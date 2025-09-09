@@ -108,8 +108,8 @@ class _SplashScreenState extends State<SplashScreen> {
               MaterialPageRoute(builder: (context) => WebViewScreen(url: url)),
             );
           } else {
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (context) => SportsHomePage()),
+            isGuest = false;
+            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => MainPage()),
             );
           }
         }

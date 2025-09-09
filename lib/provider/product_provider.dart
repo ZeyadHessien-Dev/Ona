@@ -50,15 +50,11 @@ class ProductProvider extends ChangeNotifier {
       {bool reload = false, required String category}) async {
       allProduct.clear();
     ApiResponse apiResponse = await productRepo.getAllProductList();
-    if (apiResponse.response != null &&
-        apiResponse.response!.statusCode == 200) {
+    if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
       for (var i = 0; i < (apiResponse.response!.data as List).length; i++) {
-        if (apiResponse.response!.data[i]['adtype'] == category) {
-          allProduct
-              .add(Product.fromJson((apiResponse.response!.data as List)[i]));
-        }
+        allProduct.add(Product.fromJson((apiResponse.response!.data as List)[i]));
       }
-      log(allProduct.length.toString());
+      log("ALL PRODUCT --> ${allProduct.length.toString()}");
     } else {
       ApiChecker.checkApi(context, apiResponse);
     }

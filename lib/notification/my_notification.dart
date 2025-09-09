@@ -7,10 +7,10 @@ import '../util/app_constants.dart';
 
 class MyNotification {
   static Future<void> initialize(
-    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
-  ) async {
+      FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
+      ) async {
     var androidInitialize =
-        const AndroidInitializationSettings('notification_icon');
+    const AndroidInitializationSettings('notification_icon');
     var iOSInitialize = const DarwinInitializationSettings();
     var initializationsSettings = InitializationSettings(
       android: androidInitialize,
@@ -46,10 +46,10 @@ class MyNotification {
       _body = message.data['body'];
       _orderID = message.data['order_id'];
       _image = (message.data['image'] != null &&
-              message.data['image'].isNotEmpty)
+          message.data['image'].isNotEmpty)
           ? message.data['image'].startsWith('http')
-              ? message.data['image']
-              : '${AppConstants.BASE_URL}/storage/app/public/notification/${message.data['image']}'
+          ? message.data['image']
+          : '${AppConstants.BASE_URL}/storage/app/public/notification/${message.data['image']}'
           : null;
     } else {
       _title = message.notification!.title;
@@ -57,17 +57,17 @@ class MyNotification {
       _orderID = message.notification!.titleLocKey;
       if (Platform.isAndroid) {
         _image = (message.notification!.android!.imageUrl != null &&
-                message.notification!.android!.imageUrl!.isNotEmpty)
+            message.notification!.android!.imageUrl!.isNotEmpty)
             ? message.notification!.android!.imageUrl!.startsWith('http')
-                ? message.notification!.android!.imageUrl
-                : '${AppConstants.BASE_URL}/storage/app/public/notification/${message.notification!.android!.imageUrl}'
+            ? message.notification!.android!.imageUrl
+            : '${AppConstants.BASE_URL}/storage/app/public/notification/${message.notification!.android!.imageUrl}'
             : null;
       } else if (Platform.isIOS) {
         _image = (message.notification!.apple!.imageUrl != null &&
-                message.notification!.apple!.imageUrl!.isNotEmpty)
+            message.notification!.apple!.imageUrl!.isNotEmpty)
             ? message.notification!.apple!.imageUrl!.startsWith('http')
-                ? message.notification!.apple!.imageUrl
-                : '${AppConstants.BASE_URL}/storage/app/public/notification/${message.notification!.apple!.imageUrl}'
+            ? message.notification!.apple!.imageUrl
+            : '${AppConstants.BASE_URL}/storage/app/public/notification/${message.notification!.apple!.imageUrl}'
             : null;
       }
     }
@@ -87,7 +87,7 @@ class MyNotification {
   static Future<void> showTextNotification(String title, String body,
       String orderID, FlutterLocalNotificationsPlugin fln) async {
     const AndroidNotificationDetails androidPlatformChannelSpecifics =
-        AndroidNotificationDetails(
+    AndroidNotificationDetails(
       'your channel id',
       'your channel name',
       playSound: true,
@@ -96,7 +96,7 @@ class MyNotification {
       sound: RawResourceAndroidNotificationSound('notification'),
     );
     const NotificationDetails platformChannelSpecifics =
-        NotificationDetails(android: androidPlatformChannelSpecifics);
+    NotificationDetails(android: androidPlatformChannelSpecifics);
     await fln.show(0, title, body, platformChannelSpecifics, payload: orderID);
   }
 
@@ -109,7 +109,7 @@ class MyNotification {
       htmlFormatContentTitle: true,
     );
     AndroidNotificationDetails androidPlatformChannelSpecifics =
-        AndroidNotificationDetails(
+    AndroidNotificationDetails(
       'your channel id',
       'your channel name',
       importance: Importance.max,
@@ -119,7 +119,7 @@ class MyNotification {
       sound: const RawResourceAndroidNotificationSound('notification'),
     );
     NotificationDetails platformChannelSpecifics =
-        NotificationDetails(android: androidPlatformChannelSpecifics);
+    NotificationDetails(android: androidPlatformChannelSpecifics);
     await fln.show(0, title, body, platformChannelSpecifics, payload: orderID);
   }
 
@@ -131,9 +131,9 @@ class MyNotification {
       FlutterLocalNotificationsPlugin fln) async {
     final String largeIconPath = await _downloadAndSaveFile(image, 'largeIcon');
     final String bigPicturePath =
-        await _downloadAndSaveFile(image, 'bigPicture');
+    await _downloadAndSaveFile(image, 'bigPicture');
     final BigPictureStyleInformation bigPictureStyleInformation =
-        BigPictureStyleInformation(
+    BigPictureStyleInformation(
       FilePathAndroidBitmap(bigPicturePath),
       hideExpandedLargeIcon: true,
       contentTitle: title,
@@ -142,7 +142,7 @@ class MyNotification {
       htmlFormatSummaryText: true,
     );
     final AndroidNotificationDetails androidPlatformChannelSpecifics =
-        AndroidNotificationDetails(
+    AndroidNotificationDetails(
       'your channel id',
       'your channel name',
       largeIcon: FilePathAndroidBitmap(largeIconPath),
@@ -153,7 +153,7 @@ class MyNotification {
       sound: const RawResourceAndroidNotificationSound('notification'),
     );
     final NotificationDetails platformChannelSpecifics =
-        NotificationDetails(android: androidPlatformChannelSpecifics);
+    NotificationDetails(android: androidPlatformChannelSpecifics);
     await fln.show(0, title, body, platformChannelSpecifics, payload: orderID);
   }
 

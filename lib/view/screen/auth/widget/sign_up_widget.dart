@@ -427,7 +427,8 @@ class _SignUpWidgetState extends State<SignUpWidget> {
           ),
         );
       } else {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => SportsHomePage()));
+        isGuest = false;
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => MainPage()));
       }
     } else {
       showCustomSnackBar(errorMessage, context);

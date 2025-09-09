@@ -3,6 +3,8 @@ import 'dart:ui';
 
 import '../data/model/response/language_model.dart';
 
+
+bool isGuest = false;
 class AppConstants {
   static const String APP_NAME = 'Ona'; // NAME APP
 
@@ -73,6 +75,7 @@ class AppConstants {
   static const String TO_DELIVER = 'to_deliver';
   static const String DELIVERED = 'order_delivered';
   static const String CANCELLED = 'cancel';
+
 
   // ALL LANGUAGE
   static List<LanguageModel> languages = [

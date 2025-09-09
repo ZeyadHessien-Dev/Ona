@@ -35,21 +35,14 @@ class ProductTitleView extends StatelessWidget {
                   height: 20,
                 ),
                 Text(
-                  "${product.price ?? 0} ${getTranslated('currency', context)}",
+                  "${product.descriptionEn ?? ""}",
                   style: cairoBold.copyWith(
                       color: ColorResources.getPrimary(context),
                       fontSize: Dimensions.FONT_SIZE_LARGE),
+                    textAlign: TextAlign.start,
+
+
                 ),
-                double.parse(product.priceBefore?.replaceAll(",", "") ?? '0') >
-                        0
-                    ? Text(
-                        product.priceBefore! +
-                            " ${getTranslated('currency', context)}",
-                        style: cairoRegular.copyWith(
-                            color: Theme.of(context).hintColor,
-                            decoration: TextDecoration.lineThrough),
-                      )
-                    : const SizedBox(),
               ]);
         },
       ),

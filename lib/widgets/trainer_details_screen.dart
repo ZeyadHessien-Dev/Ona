@@ -1,0 +1,198 @@
+import 'package:flutter/material.dart';
+
+class TrainerDetailsScreen extends StatelessWidget {
+  final String imagePath;
+  final List<Map<String, String>> details;
+
+  const TrainerDetailsScreen({
+    Key? key,
+    required this.imagePath,
+    required this.details,
+  }) : super(key: key);
+
+  IconData _getIcon(String title) {
+    switch (title.toLowerCase()) {
+      case "name":
+        return Icons.person;
+      case "experience":
+        return Icons.timeline;
+      case "specialization":
+        return Icons.fitness_center;
+      case "certificates":
+        return Icons.card_membership;
+      case "trainees":
+        return Icons.group;
+      case "achievements":
+        return Icons.emoji_events;
+      case "training plan":
+        return Icons.schedule;
+      case "nutrition":
+        return Icons.restaurant;
+      case "contact":
+        return Icons.phone;
+      case "location":
+        return Icons.location_on;
+      case "languages":
+        return Icons.language;
+      case "payment":
+        return Icons.payment;
+      case "online":
+        return Icons.laptop;
+      case "gym":
+        return Icons.sports_gymnastics;
+      case "about":
+        return Icons.info;
+      default:
+        return Icons.circle;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
+
+    return Scaffold(
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              theme.primaryColor,
+              theme.primaryColor.withOpacity(0.8),
+              theme.primaryColor.withOpacity(0.6),
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              // AppBar
+              AppBar(
+                title: const Text(
+                  "Trainer Details",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                  ),
+                ),
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                leading: IconButton(
+                  icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  onPressed: () => Navigator.pop(context),
+                ),
+                actions: [
+                  IconButton(
+                    icon: Image.asset(
+                      'assets/images/logo.jpg',
+                      height: 28,
+                      width: 28,
+                    ),
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      // Trainer image
+                      ClipRRect(
+                        borderRadius: const BorderRadius.only(
+                          bottomLeft: Radius.circular(30),
+                          bottomRight: Radius.circular(30),
+                        ),
+                        child: Image.asset(
+                          imagePath,
+                          height: screenHeight * 0.3,
+                          width: screenWidth,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      // Details
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Column(
+                          children: details.map((item) {
+                            String title = item["title"] ?? "";
+                            String description = item["description"] ?? "";
+
+                            return Container(
+                              margin: const EdgeInsets.symmetric(vertical: 8),
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(16),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.1),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                                border: Border.all(
+                                  color: theme.primaryColor.withOpacity(0.15),
+                                  width: 1,
+                                ),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    _getIcon(title),
+                                    color: theme.primaryColor,
+                                    size: 28,
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          title,
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                            color: theme.primaryColor,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          description,
+                                          style: const TextStyle(
+                                            fontSize: 15,
+                                            color: Colors.black87,
+                                            height: 1.4,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ),
+
+                      const SizedBox(height: 30),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
