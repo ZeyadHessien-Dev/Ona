@@ -40,6 +40,15 @@
 	<string>This app requires permission to access your gallery to have an image displayed for your account on the app</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app requires permission to access your gallery to have an image displayed for your account on the app</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>sms</string>
+		<string>tel</string>
+		<string>http</string>
+		<string>https</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>

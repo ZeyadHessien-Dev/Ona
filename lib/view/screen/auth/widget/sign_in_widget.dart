@@ -15,6 +15,7 @@ import 'package:newcairo/view/baseWidget/textfield/custom_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../activity_screen.dart';
+import '../../../../privacy_activity_screen.dart';
 import '../../../../util/images.dart';
 import '../../../baseWidget/show_custom_snakbar.dart';
 import '../../../baseWidget/web_view_screen.dart';
@@ -177,11 +178,20 @@ class _SignInWidgetState extends State<SignInWidget> {
             image: Images.about,
             title: getTranslated('privacy_policy', context),
             onTap: () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => WebViewScreen(url: 'https://www.ona-united.com/Website/privacy'),
-                  ));
+
+              if (Provider.of<AuthProvider>(context, listen: false).isShowWebView) {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => WebViewScreen(url: 'https://www.elbascet.com/newcairo/Website/policy'),
+                    ));
+              } else {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => PrivacyPolicyScreen(),
+                    ));
+              }
             },
           ),
         ],

@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../di_container.dart';
 import '../helper/navigation/push_and_finish.dart';
+import '../privacy_activity_screen.dart';
 import '../provider/auth_provider.dart';
 import '../provider/product_provider.dart';
 import '../services/navigation_services.dart';
@@ -195,9 +196,10 @@ class AppDrawer extends StatelessWidget {
                   style: TextStyle(color: Colors.white)),
               onTap: () {
                 Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => PrivacyScreen()),
-                );
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => PrivacyPolicyScreen(),
+                    ));
               },
             ),
           ],

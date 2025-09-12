@@ -30,6 +30,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English"},
       {"title": "Online", "description": "Available for online training via Zoom"},
       {"title": "Gym", "description": "Collaborates with 5 major gyms"},
+      {"title": "Phone", "description": "01012345678"},
       {"title": "About", "description": "Certified coach with long experience in fitness and nutrition, helped hundreds reach their health goals."},
     ],
 
@@ -48,6 +49,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English"},
       {"title": "Online", "description": "Available for online training + daily follow-up"},
       {"title": "Gym", "description": "Head trainer at Gym X"},
+      {"title": "Phone", "description": "01198765432"},
       {"title": "About", "description": "Specialized CrossFit and HIIT trainer with strong experience in fitness improvement."},
     ],
 
@@ -66,6 +68,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic"},
       {"title": "Online", "description": "Available via personal app"},
       {"title": "Gym", "description": "Collaborates with Gold Gym"},
+      {"title": "Phone", "description": "01234567890"},
       {"title": "About", "description": "Former bodybuilding champion with expertise in professional personal training."},
     ],
 
@@ -84,6 +87,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English"},
       {"title": "Online", "description": "Available via Zoom"},
       {"title": "Gym", "description": "Collaborates with Fit Lady Gym"},
+      {"title": "Phone", "description": "01511223344"},
       {"title": "About", "description": "Specialist in women's fitness and post-pregnancy health."},
     ],
 
@@ -102,6 +106,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English"},
       {"title": "Online", "description": "Online consultations"},
       {"title": "Gym", "description": "Collaborates with medical centers"},
+      {"title": "Phone", "description": "01099887766"},
       {"title": "About", "description": "Specialized in sports rehabilitation and injury recovery."},
     ],
 
@@ -120,6 +125,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic"},
       {"title": "Online", "description": "Available via video training"},
       {"title": "Gym", "description": "Collaborates with Fight Club Gym"},
+      {"title": "Phone", "description": "01122334455"},
       {"title": "About", "description": "Extensive experience in boxing and martial arts."},
     ],
 
@@ -138,6 +144,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English"},
       {"title": "Online", "description": "Online theoretical sessions"},
       {"title": "Gym", "description": "Collaborates with swimming clubs"},
+      {"title": "Phone", "description": "01222334455"},
       {"title": "About", "description": "Expert swimming coach with vast experience teaching kids and adults."},
     ],
 
@@ -156,6 +163,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic"},
       {"title": "Online", "description": "Online training available"},
       {"title": "Gym", "description": "Collaborates with running clubs"},
+      {"title": "Phone", "description": "01555667788"},
       {"title": "About", "description": "Specialist in running and marathon preparation."},
     ],
 
@@ -174,6 +182,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English / French"},
       {"title": "Online", "description": "Yoga online sessions"},
       {"title": "Gym", "description": "Yoga centers"},
+      {"title": "Phone", "description": "01055667788"},
       {"title": "About", "description": "Yoga trainer with deep expertise in meditation and breathing."},
     ],
 
@@ -192,6 +201,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English"},
       {"title": "Online", "description": "Dance sessions via Zoom"},
       {"title": "Gym", "description": "Collaborates with Dance Studio"},
+      {"title": "Phone", "description": "01144556677"},
       {"title": "About", "description": "Zumba and dance fitness trainer with fun and effective classes."},
     ],
 
@@ -210,6 +220,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic"},
       {"title": "Online", "description": "Training programs via app"},
       {"title": "Gym", "description": "Power Gym"},
+      {"title": "Phone", "description": "01288990077"},
       {"title": "About", "description": "Expert in strength and powerlifting training."},
     ],
 
@@ -228,6 +239,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English"},
       {"title": "Online", "description": "Parkour courses online"},
       {"title": "Gym", "description": "Free Run Gym"},
+      {"title": "Phone", "description": "01066778899"},
       {"title": "About", "description": "Specialist in free running and gymnastics training."},
     ],
 
@@ -246,6 +258,7 @@ class _HorizontalImagesState extends State<HorizontalImages> {
       {"title": "Languages", "description": "Arabic / English"},
       {"title": "Online", "description": "Online theory sessions"},
       {"title": "Gym", "description": "Outdoor Adventure Club"},
+      {"title": "Phone", "description": "01577889900"},
       {"title": "About", "description": "Climbing and outdoor activities coach with long experience."},
     ],
   ];

@@ -19,6 +19,7 @@ import 'package:provider/provider.dart';
 import '../../../../activity_screen.dart';
 import '../../../../data/model/body/login_model.dart';
 import '../../../../helper/email_checker.dart';
+import '../../../../privacy_activity_screen.dart';
 import '../../../../util/images.dart';
 import '../../../baseWidget/dialog/error_alert_dialog.dart';
 import '../../../baseWidget/show_custom_snakbar.dart';
@@ -113,6 +114,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
               ),
 
               // for mobile
+              if (Provider.of<AuthProvider>(context, listen: false).isShowWebView)
               Container(
                 margin: const EdgeInsets.only(
                     left: Dimensions.MARGIN_SIZE_DEFAULT, right: Dimensions.MARGIN_SIZE_DEFAULT, top: Dimensions.MARGIN_SIZE_SMALL),
@@ -127,6 +129,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
               ),
 
               // for address
+              if (Provider.of<AuthProvider>(context, listen: false).isShowWebView)
               Container(
                 margin: const EdgeInsets.only(
                     left: Dimensions.MARGIN_SIZE_DEFAULT, right: Dimensions.MARGIN_SIZE_DEFAULT, top: Dimensions.MARGIN_SIZE_SMALL),
@@ -309,11 +312,20 @@ class _SignUpWidgetState extends State<SignUpWidget> {
           image: Images.about,
           title: getTranslated('privacy_policy', context),
           onTap: () {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => WebViewScreen(url: 'https://www.elbascet.com/newcairo/Website/policy'),
-                ));
+            if (Provider.of<AuthProvider>(context, listen: false).isShowWebView) {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => WebViewScreen(url: 'https://www.elbascet.com/newcairo/Website/policy'),
+                  ));
+            } else {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PrivacyPolicyScreen(),
+                  ));
+            }
+
           },
         ),
       ],
@@ -351,11 +363,11 @@ class _SignUpWidgetState extends State<SignUpWidget> {
       else if (EmailChecker.isNotValid(email)) {
         showCustomSnackBar(getTranslated('enter_valid_email_address', context), context);
       }
-      else if (mobile.isEmpty && Platform.isAndroid) {
+      else if (mobile.isEmpty && Platform.isAndroid && Provider.of<AuthProvider>(context, listen: false).isShowWebView) {
         showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
         return;
       }
-      else if (address.isEmpty) {
+      else if (address.isEmpty && Provider.of<AuthProvider>(context, listen: false).isShowWebView) {
         showCustomSnackBar(getTranslated('PHONE_MUST_BE_REQUIRED', context), context);
         return;
       }

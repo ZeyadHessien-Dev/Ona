@@ -102,23 +102,23 @@ class ProfileScreen extends StatelessWidget {
 
               const SizedBox(height: 12),
 
-              Card(
-                color: const Color(0xff0e223a),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: const ListTile(
-                  leading: Icon(Icons.phone, color: Colors.white),
-                  title: Text(
-                    "رقم الهاتف",
-                    style: TextStyle(color: Colors.white70),
-                  ),
-                  subtitle: Text(
-                    "+20 100 000 0000",
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-              ),
+              // Card(
+              //   color: const Color(0xff0e223a),
+              //   shape: RoundedRectangleBorder(
+              //     borderRadius: BorderRadius.circular(16),
+              //   ),
+              //   child: const ListTile(
+              //     leading: Icon(Icons.phone, color: Colors.white),
+              //     title: Text(
+              //       "رقم الهاتف",
+              //       style: TextStyle(color: Colors.white70),
+              //     ),
+              //     subtitle: Text(
+              //       "+20 100 000 0000",
+              //       style: TextStyle(color: Colors.white),
+              //     ),
+              //   ),
+              // ),
             ],
           ),
         ),

@@ -1,8 +1,10 @@
 // ========== MainPage ==========
 import 'package:flutter/material.dart';
 import 'package:newcairo/provider/auth_provider.dart';
+import 'package:newcairo/provider/product_provider.dart';
 import 'package:newcairo/util/app_constants.dart';
 import 'package:newcairo/view/screen/auth/auth_screen.dart';
+import 'package:newcairo/view/screen/category/widgets/view_category_product.dart';
 import 'package:newcairo/view/setting/settings_screen.dart';
 import 'package:newcairo/widgets/app_drawer.dart';
 import 'package:newcairo/widgets/messages_screen.dart';
@@ -10,6 +12,7 @@ import 'package:newcairo/widgets/notification_screen.dart';
 import 'package:newcairo/widgets/profile_screen.dart';
 import 'package:newcairo/widgets/setting_screen.dart';
 import 'package:newcairo/widgets/sport_home_content.dart';
+import 'package:provider/provider.dart';
 
 class MainPage extends StatefulWidget {
   const MainPage({Key? key}) : super(key: key);
@@ -22,11 +25,15 @@ class _MainPageState extends State<MainPage> {
   int _selectedIndex = 0;
 
   final List<Widget> _screens = [
-    const SportsHomeContent(),
-    const MessagesScreen(),
-    const NotificationsScreen(),
-    const ProfileScreen(),
-    SettingsScreenAAAA(),
+    const SportsHomeContent(),          // 0 - Home
+    const MessagesScreen(),             // 1 - Messages
+    const NotificationsScreen(),        // 2 - Notifications
+    const ProfileScreen(),              // 3 - Profile
+    const ViewCategoryProduct(          // 4 - Service
+      category: 'Service',
+      showAppbar: false,
+    ),
+    SettingsScreenAAAA(),               // 5 - Settings
   ];
 
   void _onItemTapped(int index) {
@@ -36,6 +43,10 @@ class _MainPageState extends State<MainPage> {
         MaterialPageRoute(builder: (_) => AuthScreen()),
       );
     } else {
+      if (index == 4) { // 👈 Service Tab
+        Provider.of<ProductProvider>(context, listen: false)
+            .getFilterProductList(context, category: '');
+      }
       setState(() {
         _selectedIndex = index;
       });
@@ -69,6 +80,7 @@ class _MainPageState extends State<MainPage> {
           const BottomNavigationBarItem(icon: Icon(Icons.message), label: "Messages"),
           const BottomNavigationBarItem(icon: Icon(Icons.notifications), label: "Notifications"),
           BottomNavigationBarItem(icon: const Icon(Icons.person), label: isGuest ? "Log in" : "Profile"),
+          const BottomNavigationBarItem(icon: Icon(Icons.miscellaneous_services), label: "Service"), // 👈 بقت قبل Settings
           const BottomNavigationBarItem(icon: Icon(Icons.settings), label: "Settings"),
         ],
       ),

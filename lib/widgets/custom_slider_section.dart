@@ -39,6 +39,7 @@ class _CustomSliderSectionState extends State<CustomSliderSection> {
       {"title": "Experience", "description": "15 years in scouting top players"},
       {"title": "Achievements", "description": "Discovered 20+ international players"},
       {"title": "Bio", "description": "Expert in analyzing football talent worldwide."},
+      {"title": "Phone", "description": "+31 612 345 678"},
     ],
     [
       {"title": "Name", "description": "Captain Shana"},
@@ -46,6 +47,7 @@ class _CustomSliderSectionState extends State<CustomSliderSection> {
       {"title": "Experience", "description": "10 years coaching women teams"},
       {"title": "Teams", "description": "Trained 5 national-level teams"},
       {"title": "Bio", "description": "Dedicated to empowering women through sports."},
+      {"title": "Phone", "description": "+44 7911 123 456"},
     ],
     [
       {"title": "Name", "description": "Aaron Winter"},
@@ -53,6 +55,7 @@ class _CustomSliderSectionState extends State<CustomSliderSection> {
       {"title": "Experience", "description": "20 years as a professional player"},
       {"title": "Clubs", "description": "Played for Ajax, Inter Milan, and Lazio"},
       {"title": "Bio", "description": "Legendary midfielder with strong tactical vision."},
+      {"title": "Phone", "description": "+1 202 555 0147"},
     ],
   ];
 

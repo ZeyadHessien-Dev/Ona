@@ -7,6 +7,8 @@ import '../../../provider/theme_provider.dart';
 import '../../../util/color_resources.dart';
 import '../../../util/dimensions.dart';
 import '../../../util/images.dart';
+import '../../privacy_activity_screen.dart';
+import '../../provider/auth_provider.dart';
 import '../../util/textStyle.dart';
 import '../baseWidget/custom_expanded_app_bar.dart';
 import '../baseWidget/dialog/animated_custom_dialog.dart';
@@ -42,15 +44,20 @@ class SettingsScreen extends StatelessWidget {
               image: Images.about,
               title: getTranslated('privacy_policy', context),
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => WebViewScreen(
-                      url: 'https://www.elbascet.com/newcairo/Website/policy',
-                      showAppBar: true,
-                    ),
-                  ),
-                );
+
+                if (Provider.of<AuthProvider>(context, listen: false).isShowWebView) {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => WebViewScreen(url: 'https://www.elbascet.com/newcairo/Website/policy'),
+                      ));
+                } else {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => PrivacyPolicyScreen(),
+                      ));
+                }
               },
             ),
             // Account deletion request

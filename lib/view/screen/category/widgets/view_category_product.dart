@@ -10,13 +10,14 @@ import '../../../baseWidget/product_shimmer.dart';
 import '../../../baseWidget/product_widget.dart';
 
 class ViewCategoryProduct extends StatelessWidget {
-  const ViewCategoryProduct({Key? key, required this.category}) : super(key: key);
+  const ViewCategoryProduct({Key? key, required this.category, this.showAppbar = true}) : super(key: key);
   final String category;
+  final bool showAppbar;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: showAppbar ?  AppBar(
         title: Text(
           getTranslated(category, context),
           style: cairoRegular.copyWith(
@@ -38,7 +39,7 @@ class ViewCategoryProduct extends StatelessWidget {
         automaticallyImplyLeading: false,
         elevation: 0,
         backgroundColor: Provider.of<ThemeProvider>(context).darkTheme ? Colors.black : Colors.white.withOpacity(0.5),
-      ),
+      ) : null,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 12),
         child: SafeArea(
@@ -48,19 +49,19 @@ class ViewCategoryProduct extends StatelessWidget {
                 builder: (context, productProvider, child) {
                   return productProvider.allProduct.isNotEmpty
                       ? StaggeredGridView.countBuilder(
-                          padding: EdgeInsets.zero,
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          crossAxisCount: 2,
-                          itemCount: productProvider.allProduct.length,
-                          shrinkWrap: true,
-                          staggeredTileBuilder: (int index) => const StaggeredTile.fit(1),
-                          itemBuilder: (BuildContext context, int index) {
-                            return ProductWidget(product: productProvider.allProduct[index]);
-                          },
-                        )
+                    padding: EdgeInsets.zero,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    crossAxisCount: 2,
+                    itemCount: productProvider.allProduct.length,
+                    shrinkWrap: true,
+                    staggeredTileBuilder: (int index) => const StaggeredTile.fit(1),
+                    itemBuilder: (BuildContext context, int index) {
+                      return ProductWidget(product: productProvider.allProduct[index]);
+                    },
+                  )
                       : Center(
-                          child: ProductShimmer(
-                              isHomePage: false, isEnabled: Provider.of<ProductProvider>(context).categoryProductList.isEmpty));
+                      child: ProductShimmer(
+                          isHomePage: false, isEnabled: Provider.of<ProductProvider>(context).categoryProductList.isEmpty));
                 },
               )),
         ),
